@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>신용카드 리볼빙 이자 계산기 | 1년 뒤 이자 폭탄·절약액 10초 시뮬레이션</title>
+  <meta name="description" content="내 카드값, 결제비율, 수수료율을 입력하면 리볼빙 유지 시 1년 뒤 쌓이는 누적 이자와 남은 이월 원금을 10초 만에 계산해 드립니다." />
+  <link rel="canonical" href="https://tool.junesstory.com/revolving/" />
+
+  <!-- 애드센스 자동 광고 연결 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223602993493521" crossorigin="anonymous"></script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkjbrl36s6");
+  </script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S46P2MPZXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S46P2MPZXX');
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      line-height: 1.6;
+    }
+    .top-bar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .top-bar a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 28px 16px 32px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 8px 0;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      word-break: keep-all;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      color: #cbd5e1;
+      word-break: keep-all;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: -16px auto 40px;
+      padding: 0 14px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0 0 16px 0;
+      color: #0f172a;
+    }
+    .field {
+      margin-bottom: 18px;
+    }
+    .field-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .field-head label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .field-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: #1e3a8a;
+      height: 6px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      width: 96px;
+      padding: 8px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: right;
+      color: #0f172a;
+    }
+    .unit {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+      min-width: 28px;
+    }
+    .chip-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .chip {
+      padding: 6px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 20px;
+      background: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .calc-btn:hover { background: #1e3a8a; }
+
+    /* 결과 영역 */
+    .result-box {
+      border: 2px solid #dc2626;
+      background: #fffafb;
+    }
+    .risk-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .risk-high { background: #fee2e2; color: #b91c1c; }
+    .risk-mid { background: #fef3c7; color: #b45309; }
+    .risk-low { background: #dcfce7; color: #15803d; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+    .kpi {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .kpi-num {
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .kpi-num.danger { color: #dc2626; }
+    .kpi-num.dark { color: #0f172a; }
+    .kpi-num.save { color: #1d4ed8; }
+
+    .save-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 14px;
+      text-align: center;
+      font-size: 14px;
+      color: #1e3a8a;
+      font-weight: 700;
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+    .save-banner strong {
+      font-size: 18px;
+      color: #1d4ed8;
+    }
+
+    /* 순수 CSS 막대 차트 */
+    .chart-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155;
+      margin: 14px 0 8px;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+    .bar-label {
+      width: 44px;
+      color: #475569;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .bar-track {
+      flex: 1;
+      height: 16px;
+      background: #f1f5f9;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f97316, #dc2626);
+      border-radius: 6px;
+      transition: width 0.25s ease;
+    }
+    .bar-val {
+      width: 82px;
+      text-align: right;
+      font-weight: 700;
+      color: #0f172a;
+      flex-shrink: 0;
+    }
+    .sim-note {
+      font-size: 11.5px;
+      color: #64748b;
+      margin: 12px 0 0;
+      word-break: keep-all;
+    }
+
+    /* 2026 안전 CTA 버튼 (여백 32px 강제 확보, 정적 고대비) */
+    .cta-wrap {
+      margin: 32px 0;
+      text-align: center;
+    }
+    .cta-caption {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+    }
+    .cta-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 460px;
+      background: #1e3a8a;
+      color: #ffffff !important;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 15px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+    }
+    .cta-btn:hover { background: #0f172a; }
+
+    /* 하단 정보·FAQ 영역 (애드센스 콘텐츠 품질 방어) */
+    .guide h2 {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 22px 0 10px;
+      color: #0f172a;
+      border-left: 4px solid #1e3a8a;
+      padding-left: 10px;
+    }
+    .guide h2:first-child { margin-top: 0; }
+    .guide p {
+      font-size: 14.5px;
+      color: #334155;
+      margin: 0 0 12px;
+      word-break: keep-all;
+    }
+    .cmp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 13.5px;
+    }
+    .cmp-table th, .cmp-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 8px;
+      text-align: left;
+    }
+    .cmp-table th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .cmp-table tr:nth-child(even) td { background: #f8fafc; }
+    .faq-item {
+      border-top: 1px solid #e2e8f0;
+      padding: 12px 0;
+    }
+    .faq-q {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 6px;
+    }
+    .faq-a {
+      font-size: 14px;
+      color: #475569;
+      margin: 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 24px 16px 48px;
+      font-size: 12px;
+      color: #64748b;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .footer-disclaimer {
+      max-width: 720px;
+      margin: 0 auto 10px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-bar">
+    <span>JunesStory 금융 계산기</span>
+    <a href="https://index001.junesstory.com/#aros3" target="_self">금융 안내 센터 →</a>
+  </nav>
+
+  <header class="hero">
+    <span class="hero-badge">일부결제금액이월약정 시뮬레이터</span>
+    <h1>신용카드 리볼빙 이자 폭탄 계산기</h1>
+    <p>내 카드값과 결제비율로 1년 뒤 쌓이는 이자와 남은 빚을 10초 만에 확인하세요.</p>
+  </header>
+
+  <main class="wrap">
+    <!-- 입력 카드 -->
+    <section class="card" aria-label="리볼빙 조건 입력">
+      <h2 class="section-title">1. 내 카드 리볼빙 조건 입력</h2>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="balNum">현재 카드 결제 예정액 (이월 대상)</label>
+          <span class="field-val" id="balDisp">200만 원</span>
+        </div>
+        <div class="input-row">
+          <input type="range" id="balRange" min="10" max="2000" step="10" value="200" />
+          <input type="number" id="balNum" min="10" max="5000" step="10" value="200" />
+          <span class="unit">만 원</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="ratioNum">약정 결제비율 (최소 10%)</label>
+          <span class="field-val" id="ratioDisp">10%</span>
+        </div>
+        <div class="input-row">
+          <input type="range" id="ratioRange" min="10" max="90" step="5" value="10" />
+          <input type="number" id="ratioNum" min="10" max="95" step="5" value="10" />
+          <span class="unit">%</span>
+        </div>
+        <div class="chip-group" data-target="ratio">
+          <button type="button" class="chip active" data-val="10">10% (최소)</button>
+          <button type="button" class="chip" data-val="20">20%</button>
+          <button type="button" class="chip" data-val="30">30%</button>
+          <button type="button" class="chip" data-val="50">50%</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="aprNum">리볼빙 수수료율 (연 이자율)</label>
+          <span class="field-val" id="aprDisp">17.5%</span>
+        </div>
+        <div class="input-row">
+          <input type="range" id="aprRange" min="5" max="20" step="0.5" value="17.5" />
+          <input type="number" id="aprNum" min="5" max="20" step="0.1" value="17.5" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="spendNum">매월 새로 쓰는 카드값 (신규 일시불)</label>
+          <span class="field-val" id="spendDisp">50만 원</span>
+        </div>
+        <div class="input-row">
+          <input type="range" id="spendRange" min="0" max="300" step="10" value="50" />
+          <input type="number" id="spendNum" min="0" max="1000" step="10" value="50" />
+          <span class="unit">만 원</span>
+        </div>
+        <div class="chip-group" data-target="spend">
+          <button type="button" class="chip" data-val="0">0원 (카드 정지)</button>
+          <button type="button" class="chip active" data-val="50">월 50만 원</button>
+          <button type="button" class="chip" data-val="100">월 100만 원</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label for="monthsSel">시뮬레이션 유지 기간</label>
+          <span class="field-val" id="monthsDisp">12개월</span>
+        </div>
+        <div class="chip-group" data-target="months">
+          <button type="button" class="chip" data-val="6">6개월</button>
+          <button type="button" class="chip active" data-val="12">12개월 (1년)</button>
+          <button type="button" class="chip" data-val="24">24개월 (2년)</button>
+          <button type="button" class="chip" data-val="36">36개월 (3년)</button>
+        </div>
+      </div>
+
+      <button type="button" class="calc-btn" id="calcBtn">내 리볼빙 이자 폭탄 계산하기</button>
+    </section>
+
+    <!-- 결과 카드 -->
+    <section class="card result-box" id="resultCard" aria-live="polite">
+      <span class="risk-badge risk-high" id="riskBadge">위험 · 이월 잔액 눈덩이 구간</span>
+      <h2 class="section-title" style="margin-bottom:8px;">2. 시뮬레이션 결과 (<span id="resMonths">12</span>개월 유지 시)</h2>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">예상 누적 리볼빙 이자</div>
+          <div class="kpi-num danger" id="resInterest">0원</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">기간 종료 후 남은 이월 빚</div>
+          <div class="kpi-num dark" id="resRemain">0원</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">첫 달 실제 청구액</div>
+          <div class="kpi-num dark" id="resFirstPay">0원</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">마지막 달 월 청구액</div>
+          <div class="kpi-num danger" id="resLastPay">0원</div>
+        </div>
+      </div>
+
+      <div class="save-banner">
+        지금 바로 리볼빙을 해지하고 선결제하면<br />
+        <strong>약 <span id="resSave">0원</span>의 불필요한 이자</strong>를 아낄 수 있습니다. (중도상환수수료 0원)
+      </div>
+
+      <div class="chart-title">개월별 이월 잔액(남은 빚) 변화 추이</div>
+      <div id="chartArea"></div>
+
+      <p class="sim-note">
+        ※ 본 결과는 매월 약정 결제비율만큼 원금을 상환하고 남은 이월 잔액에 월할 이자(연 이자율 ÷ 12)가 부과되는 단순 시뮬레이션 추정치입니다. 실제 카드사 청구액은 일할 계산(365일 기준), 최소결제금액 하한선, 결제일별 신용공여기간에 따라 달라질 수 있습니다.
+      </p>
+    </section>
+
+    <!-- 1차 교차 CTA (post002로 _self 이동 -> 전면광고 발동) -->
+    <div class="cta-wrap">
+      <p class="cta-caption">이월 잔액까지 깔끔하게 없애는 공식 해지 순서</p>
+      <a class="cta-btn" href="https://post002.junesstory.com/2026/11/card-revolving-cancel-2026.html" target="_self">
+        해지·선결제 3단계 확인 →
+      </a>
+    </div>
+
+    <!-- 하단 정보 및 FAQ (애드센스 콘텐츠 품질 및 SEO 방어) -->
+    <article class="card guide">
+      <h2>리볼빙을 쓰면 왜 빚이 줄지 않고 불어날까?</h2>
+      <p>
+        신용카드 리볼빙(일부결제금액이월약정)은 당장 결제할 카드값 중 약정 비율(예: 10%)만 내고 나머지 90%를 다음 달로 넘기는 구조입니다. 문제는 다음 달에 새로 사용하는 일시불 금액까지 이월 대상에 계속 합산되면서, <strong>연 15~19%대 고금리 수수료</strong>가 눈덩이처럼 커진다는 점입니다.
+      </p>
+
+      <h2>결제비율 100% 변경 vs 완전 해지·선결제 차이</h2>
+      <table class="cmp-table">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>결제비율 100% 변경</th>
+            <th>완전 해지 + 일시불 선결제</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>신규 이월 여부</strong></td>
+            <td>다음 달부터 신규 이월 중단</td>
+            <td>즉시 완전 중단</td>
+          </tr>
+          <tr>
+            <td><strong>기존 이월 잔액</strong></td>
+            <td>결제일까지 고금리 이자 계속 발생</td>
+            <td>즉시 상환으로 이자 즉시 종료</td>
+          </tr>
+          <tr>
+            <td><strong>중도상환수수료</strong></td>
+            <td>없음</td>
+            <td><strong>없음 (0원)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <p class="faq-q">Q1. 리볼빙을 해지하면 신용점수가 바로 오르나요?</p>
+        <p class="faq-a">약정만 해지하고 기존 이월 잔액이 남아 있으면 고금리 채무 상태가 유지됩니다. 이월 잔액을 선결제로 전액 상환해야 신용평가사(KCB·NICE)의 채무 부담 지표가 점진적으로 개선됩니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q2. 이월 잔액을 한 번에 갚기 어려우면 어떻게 하나요?</p>
+        <p class="faq-a">리볼빙을 유지한 채 버티기보다 먼저 리볼빙 약정을 해지해 신규 이월을 막고, 여유 자금이 생길 때마다 카드사 앱의 '즉시결제(선결제)' 메뉴에서 10만 원 단위로 쪼개서 원금을 줄이는 것이 이자 절약에 유리합니다.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Q3. 카드사별 리볼빙 해지 경로가 다른가요?</p>
+        <p class="faq-a">삼성·현대·신한·KB국민·롯데·하나·우리카드 모두 앱 내 '일부결제금액이월약정(리볼빙)' 메뉴에서 해지와 선결제를 분리 진행해야 합니다. 아래 상세 가이드에서 카드사별 순서와 주의사항을 확인하세요.</p>
+      </div>
+    </article>
+
+    <!-- 2차 교차 CTA (post001로 _self 이동) -->
+    <div class="cta-wrap">
+      <p class="cta-caption">리볼빙과 일반 할부의 금리·신용점수 영향 비교</p>
+      <a class="cta-btn" href="https://post001.junesstory.com/2026/11/card-revolving-risk-2026.html" target="_self">
+        수수료율·신용 영향 확인 →
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-disclaimer">
+      본 사이트는 금융 상품 판매·중개 또는 대출 알선 기관이 아니며, 공공·금융 기관의 안내를 바탕으로 순수 정보 제공 및 계산 시뮬레이션을 목적으로 운영됩니다. 실제 수수료율과 청구 금액은 반드시 이용 중인 카드사 공식 앱 및 고객센터에서 확인하시기 바랍니다.
+    </p>
+    &copy; 2026 JunesStory Tools. All rights reserved.
+  </footer>
+
+  <script>
+    (function() {
+      var months = 12;
+      var balRange = document.getElementById('balRange');
+      var balNum = document.getElementById('balNum');
+      var ratioRange = document.getElementById('ratioRange');
+      var ratioNum = document.getElementById('ratioNum');
+      var aprRange = document.getElementById('aprRange');
+      var aprNum = document.getElementById('aprNum');
+      var spendRange = document.getElementById('spendRange');
+      var spendNum = document.getElementById('spendNum');
+
+      function fmtWon(n) {
+        return Math.round(n).toLocaleString('ko-KR') + '원';
+      }
+
+      function fmtMan(n) {
+        var man = Math.round(n / 10000);
+        return man.toLocaleString('ko-KR') + '만 원';
+      }
+
+      function bindPair(rangeEl, numEl, dispId, suffix) {
+        function sync(val) {
+          var v = parseFloat(val);
+          if (isNaN(v)) v = 0;
+          rangeEl.value = v;
+          numEl.value = v;
+          document.getElementById(dispId).textContent = v.toLocaleString('ko-KR') + suffix;
+          calculate(false);
+        }
+        rangeEl.addEventListener('input', function() { sync(this.value); });
+        numEl.addEventListener('input', function() { sync(this.value); });
+      }
+
+      bindPair(balRange, balNum, 'balDisp', '만 원');
+      bindPair(ratioRange, ratioNum, 'ratioDisp', '%');
+      bindPair(aprRange, aprNum, 'aprDisp', '%');
+      bindPair(spendRange, spendNum, 'spendDisp', '만 원');
+
+      document.querySelectorAll('.chip-group').forEach(function(group) {
+        var target = group.getAttribute('data-target');
+        group.querySelectorAll('.chip').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            group.querySelectorAll('.chip').forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var val = parseFloat(btn.getAttribute('data-val'));
+            if (target === 'ratio') {
+              ratioRange.value = val;
+              ratioNum.value = val;
+              document.getElementById('ratioDisp').textContent = val + '%';
+            } else if (target === 'spend') {
+              spendRange.value = val;
+              spendNum.value = val;
+              document.getElementById('spendDisp').textContent = val.toLocaleString('ko-KR') + '만 원';
+            } else if (target === 'months') {
+              months = val;
+              document.getElementById('monthsDisp').textContent = val + '개월';
+            }
+            calculate(false);
+          });
+        });
+      });
+
+      function calculate(isClick) {
+        var initBal = Math.max(0, (parseFloat(balNum.value) || 0) * 10000);
+        var ratio = Math.min(95, Math.max(10, parseFloat(ratioNum.value) || 10)) / 100;
+        var apr = Math.min(20, Math.max(1, parseFloat(aprNum.value) || 17.5)) / 100;
+        var monthlySpend = Math.max(0, (parseFloat(spendNum.value) || 0) * 10000);
+        var monthlyRate = apr / 12;
+
+        var carried = 0;
+        var totalInterest = 0;
+        var firstPay = 0;
+        var lastPay = 0;
+        var history = [];
+
+        for (var m = 1; m <= months; m++) {
+          var interest = (m === 1) ? 0 : carried * monthlyRate;
+          var pool = (m === 1) ? initBal : (carried + monthlySpend);
+          var principalPay = pool * ratio;
+          var totalBill = principalPay + interest;
+          carried = Math.max(0, pool - principalPay);
+          totalInterest += interest;
+
+          if (m === 1) firstPay = totalBill;
+          if (m === months) lastPay = totalBill;
+
+          history.push({ month: m, remain: carried, interest: totalInterest });
+        }
+
+        document.getElementById('resMonths').textContent = months;
+        document.getElementById('resInterest').textContent = fmtWon(totalInterest);
+        document.getElementById('resRemain').textContent = fmtWon(carried);
+        document.getElementById('resFirstPay').textContent = fmtWon(firstPay);
+        document.getElementById('resLastPay').textContent = fmtWon(lastPay);
+        document.getElementById('resSave').textContent = fmtWon(totalInterest);
+
+        var badge = document.getElementById('riskBadge');
+        badge.className = 'risk-badge';
+        if (carried > initBal || totalInterest >= 300000) {
+          badge.classList.add('risk-high');
+          badge.textContent = '위험 · 빚이 줄지 않는 이자 폭탄 구간';
+        } else if (totalInterest >= 100000) {
+          badge.classList.add('risk-mid');
+          badge.textContent = '주의 · 고금리 이자 누적 구간';
+        } else {
+          badge.classList.add('risk-low');
+          badge.textContent = '관리 가능 · 조기 선결제 권장';
+        }
+
+        // 차트: 4~6개 핵심 시점 추출
+        var step = Math.max(1, Math.floor(months / 5));
+        var points = [];
+        for (var i = 0; i < history.length; i++) {
+          if (i === 0 || (i + 1) % step === 0 || i === history.length - 1) {
+            points.push(history[i]);
+          }
+        }
+        var maxRemain = Math.max(initBal, 100000);
+        points.forEach(function(p) { if (p.remain > maxRemain) maxRemain = p.remain; });
+
+        var html = '';
+        points.forEach(function(p) {
+          var pct = Math.min(100, Math.round((p.remain / maxRemain) * 100));
+          html += '<div class="bar-row">' +
+            '<span class="bar-label">' + p.month + '개월</span>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;"></div></div>' +
+            '<span class="bar-val">' + fmtMan(p.remain) + '</span>' +
+          '</div>';
+        });
+        document.getElementById('chartArea').innerHTML = html;
+
+        if (isClick && typeof gtag === 'function') {
+          gtag('event', 'revolving_calculate', {
+            initial_balance: initBal,
+            ratio_pct: Math.round(ratio * 100),
+            months: months
+          });
+        }
+      }
+
+      document.getElementById('calcBtn').addEventListener('click', function() {
+        calculate(true);
+        document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      window.addEventListener('DOMContentLoaded', function() { calculate(false); });
+
+      // ad_guard 연속 클릭 방어
+      var MAX_CLICKS = 3;
+      var TIME_WINDOW = 60000;
+      var clickData = JSON.parse(sessionStorage.getItem('ad_guard') || '{"count":0,"start":0}');
+      window.addEventListener('blur', function() {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+          var now = Date.now();
+          if (now - clickData.start > TIME_WINDOW) {
+            clickData = { count: 1, start: now };
+          } else {
+            clickData.count += 1;
+          }
+          sessionStorage.setItem('ad_guard', JSON.stringify(clickData));
+          if (clickData.count >= MAX_CLICKS) {
+            alert('비정상적인 반복 클릭이 감지되어 메인 페이지로 이동합니다.');
+            window.location.href = 'https://index001.junesstory.com';
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
