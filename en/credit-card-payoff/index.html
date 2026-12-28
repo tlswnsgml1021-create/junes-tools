@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Credit Card Minimum Payment Trap Calculator | Compare Payoff &amp; Interest Saved</title>
+  <meta name="description" content="See how long it really takes to pay off your credit card making only minimum payments vs. a fixed monthly payment. Calculate total interest cost and years saved instantly.">
+  <link rel="canonical" href="https://tool.junesstory.com/en/credit-card-payoff/">
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223602993493521" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S46P2MPZXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S46P2MPZXX');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkjbrl36s6");
+  </script>
+
+  <!-- Invalid Click Protection (ad_guard) -->
+  <script>
+    (function() {
+      var MAX_CLICKS = 3;
+      var TIME_WINDOW = 60000;
+      var clickData = JSON.parse(sessionStorage.getItem('ad_guard') || '{"count":0,"start":0}');
+      window.addEventListener('blur', function() {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+          var now = Date.now();
+          if (now - clickData.start > TIME_WINDOW) {
+            clickData = { count: 1, start: now };
+          } else {
+            clickData.count += 1;
+          }
+          sessionStorage.setItem('ad_guard', JSON.stringify(clickData));
+          if (clickData.count >= MAX_CLICKS) {
+            alert('Unusual repeated clicks detected. Redirecting to the main studio page.');
+            window.location.href = 'https://tool.junesstory.com/';
+          }
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0; background: #f8fafc; color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .top-bar {
+      background: #0f172a; color: #ffffff; padding: 12px 16px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+    .top-bar a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
+    .top-bar a:hover { color: #ffffff; }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff; padding: 30px 16px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.16); color: #e0f2fe;
+      font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 800; line-height: 1.3; }
+    .hero p { margin: 0 auto; font-size: 14.5px; color: #cbd5e1; max-width: 580px; }
+    .container { max-width: 760px; margin: 22px auto 44px; padding: 0 16px; }
+    .card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px;
+      padding: 22px 20px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); margin-bottom: 20px;
+    }
+    .section-title {
+      font-size: 17px; font-weight: 800; color: #0f172a; margin: 0 0 14px 0;
+      padding-bottom: 8px; border-bottom: 2px solid #eff6ff;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block; font-size: 13.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px;
+    }
+    input[type="number"] {
+      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px;
+      font-size: 15px; background: #ffffff; color: #0f172a;
+    }
+    input[type="number"]:focus { outline: none; border-color: #1e3a8a; }
+    .hint { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .btn-primary {
+      width: 100%; background: #1e3a8a; color: #ffffff; border: none; border-radius: 10px;
+      padding: 15px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 6px;
+    }
+    .btn-primary:hover { background: #172554; }
+
+    /* Results */
+    .result-box {
+      display: none; background: #ffffff; border: 2px solid #1e3a8a;
+      border-radius: 14px; padding: 22px 20px; margin-bottom: 24px;
+    }
+    .savings-banner {
+      background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46;
+      border-radius: 10px; padding: 16px; margin-bottom: 18px; text-align: center;
+    }
+    .savings-banner.warn {
+      background: #fef2f2; border-color: #fca5a5; color: #991b1b;
+    }
+    .savings-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+    .savings-big { font-size: 26px; font-weight: 900; margin: 4px 0; }
+    .savings-sub { font-size: 13.5px; margin: 0; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 560px) { .compare-grid { grid-template-columns: 1fr; } }
+    .plan-card { border-radius: 12px; padding: 16px; border: 1px solid #e2e8f0; background: #f8fafc; }
+    .plan-card.trap { border-color: #fecaca; background: #fef2f2; }
+    .plan-card.smart { border-color: #bfdbfe; background: #eff6ff; }
+    .plan-head { font-size: 14px; font-weight: 800; margin: 0 0 10px 0; }
+    .plan-row { display: flex; justify-content: space-between; font-size: 13.5px; padding: 5px 0; border-bottom: 1px dashed rgba(15,23,42,0.1); }
+    .plan-row:last-child { border-bottom: none; }
+    .plan-row strong { font-weight: 800; }
+
+    .boost-wrap { margin-top: 14px; text-align: center; }
+    .boost-label { font-size: 12.5px; color: #475569; font-weight: 700; margin-bottom: 8px; }
+    .boost-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .boost-btn {
+      background: #ffffff; border: 1.5px solid #1e3a8a; color: #1e3a8a;
+      border-radius: 20px; padding: 7px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .boost-btn:hover { background: #1e3a8a; color: #ffffff; }
+
+    /* Info & FAQ */
+    table.info-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
+    table.info-table th, table.info-table td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    table.info-table th { background: #f1f5f9; font-weight: 700; }
+    .faq-item { border-bottom: 1px solid #e2e8f0; padding: 12px 0; }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q { font-weight: 800; font-size: 14.5px; color: #0f172a; margin-bottom: 4px; }
+    .faq-a { font-size: 13.5px; color: #475569; margin: 0; }
+    footer {
+      text-align: center; padding: 24px 16px 48px; font-size: 12px; color: #64748b;
+      border-top: 1px solid #e2e8f0; background: #ffffff;
+    }
+    .disclaimer { max-width: 740px; margin: 0 auto 10px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="https://tool.junesstory.com/" target="_self">← JunesStory Tool Studio</a>
+    <span>Financial Payoff Tools</span>
+  </div>
+
+  <header class="hero">
+    <span class="hero-badge">Free Debt Payoff Estimator</span>
+    <h1>Credit Card Minimum Payment Trap Calculator</h1>
+    <p>Compare paying only the monthly minimum vs. a fixed payment plan. See your exact debt-free timeline and how much interest you can save.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 class="section-title">Enter Your Credit Card Details</h2>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="balance">Current Card Balance ($)</label>
+          <input type="number" id="balance" value="5000" min="50" step="100">
+        </div>
+        <div class="form-group">
+          <label for="apr">Annual Interest Rate (APR %)</label>
+          <input type="number" id="apr" value="22.9" min="0" max="60" step="0.1">
+          <div class="hint">Typical U.S. credit card APR ranges around 18%–29%.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="minPct">Minimum Payment (% of Balance)</label>
+          <input type="number" id="minPct" value="2.5" min="1" max="20" step="0.5">
+          <div class="hint">Most issuers require 2%–3% of balance (or 1% + interest).</div>
+        </div>
+        <div class="form-group">
+          <label for="minFloor">Minimum Dollar Floor ($)</label>
+          <input type="number" id="minFloor" value="25" min="10" max="200" step="5">
+          <div class="hint">Lowest amount billed when balance gets small (usually $25–$35).</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="fixedPay">Your Target Fixed Monthly Payment ($)</label>
+        <input type="number" id="fixedPay" value="250" min="10" step="10">
+        <div class="hint">Compare your minimum payment trap against paying a fixed amount every month.</div>
+      </div>
+
+      <button type="button" class="btn-primary" id="calcBtn">Calculate Payoff &amp; Interest Savings</button>
+    </section>
+
+    <section class="result-box" id="resultBox">
+      <div id="savingsBanner" class="savings-banner">
+        <div class="savings-title" id="bannerTitle">Potential Savings With Fixed Payment</div>
+        <div class="savings-big" id="bannerBig">-</div>
+        <p class="savings-sub" id="bannerSub"></p>
+      </div>
+
+      <div class="compare-grid">
+        <div class="plan-card trap">
+          <h3 class="plan-head">Minimum Payment Only (Trap)</h3>
+          <div class="plan-row"><span>1st Month Payment</span><strong id="minFirstPay">-</strong></div>
+          <div class="plan-row"><span>1st Month Interest</span><strong id="minFirstInt">-</strong></div>
+          <div class="plan-row"><span>Time to Pay Off</span><strong id="minTime">-</strong></div>
+          <div class="plan-row"><span>Total Interest Paid</span><strong id="minTotalInt">-</strong></div>
+          <div class="plan-row"><span>Total Cost</span><strong id="minTotalCost">-</strong></div>
+        </div>
+
+        <div class="plan-card smart">
+          <h3 class="plan-head">Fixed Monthly Payment Plan</h3>
+          <div class="plan-row"><span>Monthly Payment</span><strong id="fixMonthly">-</strong></div>
+          <div class="plan-row"><span>1st Month Principal Paid</span><strong id="fixFirstPrin">-</strong></div>
+          <div class="plan-row"><span>Time to Pay Off</span><strong id="fixTime">-</strong></div>
+          <div class="plan-row"><span>Total Interest Paid</span><strong id="fixTotalInt">-</strong></div>
+          <div class="plan-row"><span>Total Cost</span><strong id="fixTotalCost">-</strong></div>
+        </div>
+      </div>
+
+      <div class="boost-wrap">
+        <div class="boost-label">Test adding extra to your fixed monthly payment:</div>
+        <div class="boost-btns">
+          <button type="button" class="boost-btn" data-add="50">+$50 / mo</button>
+          <button type="button" class="boost-btn" data-add="100">+$100 / mo</button>
+          <button type="button" class="boost-btn" data-add="200">+$200 / mo</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Why Credit Card Minimum Payments Keep You in Debt</h2>
+      <p style="font-size:14px; color:#334155; margin-top:0;">
+        When you pay only a percentage of your balance each month, your required payment shrinks slightly as your balance drops. Because high APR interest consumes most of each early payment, very little goes toward principal—stretching a moderate balance into a decade-long expense.
+      </p>
+
+      <table class="info-table">
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>How It Works</th>
+            <th>Best For</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Fixed Payment Plan</strong></td>
+            <td>Lock in an amount above your current minimum and keep paying it until $0.</td>
+            <td>Fastest simple upgrade with predictable monthly budgeting.</td>
+          </tr>
+          <tr>
+            <td><strong>Debt Avalanche</strong></td>
+            <td>Pay minimums on all cards, put every extra dollar toward the highest-APR card.</td>
+            <td>Minimizing total interest dollars paid mathematically.</td>
+          </tr>
+          <tr>
+            <td><strong>0% Balance Transfer</strong></td>
+            <td>Move high-APR debt to a promotional 0% APR card (watch the 3%–5% transfer fee).</td>
+            <td>Borrowers with good credit who can clear the balance within 12–18 months.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 class="section-title" style="margin-top:22px;">Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q">Q1. What happens if my minimum payment is lower than monthly interest?</div>
+        <p class="faq-a">Your balance experiences negative amortization—meaning your debt grows every month even if you stop spending. In practice, most card issuers prevent this by setting minimum payments to at least 1% of principal plus monthly interest and fees.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q2. Does this calculator assume no new purchases on the card?</div>
+        <p class="faq-a">Yes. The timeline and interest estimates assume you stop adding new charges and make on-time monthly payments with no late fees.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Q3. How accurate is monthly compounding vs. daily compounding?</div>
+        <p class="faq-a">Most U.S. credit cards calculate interest using an average daily balance method, while this tool uses standard monthly APR/12 compounding for clear side-by-side estimation. Actual statement totals may vary slightly by billing cycle length.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer">Disclaimer: This calculator is provided for educational and informational estimation purposes only and does not constitute financial, credit, or legal advice. Actual payoff periods and interest charges depend on your card issuer's specific minimum payment formula, daily periodic rate, fees, and payment timing.</p>
+    &copy; 2026 JunesStory Tool Studio. All rights reserved.
+  </footer>
+
+  <script>
+    function fmtUsd(n) {
+      return '$' + Math.round(n).toLocaleString('en-US');
+    }
+    function fmtUsdExact(n) {
+      return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtMonths(m) {
+      if (m <= 0) return '0 months';
+      var yrs = Math.floor(m / 12);
+      var rem = m % 12;
+      if (yrs === 0) return rem + ' mo';
+      if (rem === 0) return yrs + (yrs === 1 ? ' yr' : ' yrs');
+      return yrs + (yrs === 1 ? ' yr ' : ' yrs ') + rem + ' mo';
+    }
+
+    function runCalc() {
+      var initialBal = parseFloat(document.getElementById('balance').value) || 0;
+      var apr = parseFloat(document.getElementById('apr').value) || 0;
+      var minPct = parseFloat(document.getElementById('minPct').value) || 2.5;
+      var minFloor = parseFloat(document.getElementById('minFloor').value) || 25;
+      var fixedPay = parseFloat(document.getElementById('fixedPay').value) || 0;
+
+      if (initialBal <= 0) return;
+
+      var r = (apr / 100) / 12;
+      var firstMonthInt = initialBal * r;
+      var firstMinPay = Math.min(initialBal + firstMonthInt, Math.max(minFloor, initialBal * (minPct / 100)));
+
+      // Simulation A: Minimum payment only
+      var balA = initialBal;
+      var monthsA = 0;
+      var intA = 0;
+      var trapNever = false;
+      var MAX_M = 600;
+
+      while (balA > 0.01 && monthsA < MAX_M) {
+        var interest = balA * r;
+        var pay = Math.max(minFloor, balA * (minPct / 100));
+        if (pay <= interest + 0.005 && balA > minFloor) {
+          trapNever = true;
+          break;
+        }
+        var actual = Math.min(balA + interest, pay);
+        balA = balA + interest - actual;
+        intA += interest;
+        monthsA++;
+      }
+      if (balA > 0.01 && monthsA >= MAX_M) trapNever = true;
+
+      // Simulation B: Fixed monthly payment
+      var balB = initialBal;
+      var monthsB = 0;
+      var intB = 0;
+      var fixNever = (fixedPay <= firstMonthInt + 0.005);
+
+      if (!fixNever) {
+        while (balB > 0.01 && monthsB < MAX_M) {
+          var intStep = balB * r;
+          var actualB = Math.min(balB + intStep, fixedPay);
+          balB = balB + intStep - actualB;
+          intB += intStep;
+          monthsB++;
+        }
+        if (balB > 0.01 && monthsB >= MAX_M) fixNever = true;
+      }
+
+      // Render Minimum card
+      document.getElementById('minFirstPay').textContent = fmtUsdExact(firstMinPay);
+      document.getElementById('minFirstInt').textContent = fmtUsdExact(firstMonthInt);
+      if (trapNever) {
+        document.getElementById('minTime').textContent = '50+ yrs / Never';
+        document.getElementById('minTotalInt').textContent = 'Grows indefinitely';
+        document.getElementById('minTotalCost').textContent = 'Never paid off';
+      } else {
+        document.getElementById('minTime').textContent = fmtMonths(monthsA);
+        document.getElementById('minTotalInt').textContent = fmtUsd(intA);
+        document.getElementById('minTotalCost').textContent = fmtUsd(initialBal + intA);
+      }
+
+      // Render Fixed card
+      document.getElementById('fixMonthly').textContent = fmtUsdExact(fixedPay);
+      var firstPrin = Math.max(0, fixedPay - firstMonthInt);
+      document.getElementById('fixFirstPrin').textContent = fixNever ? '$0.00 (Too low)' : fmtUsdExact(firstPrin);
+      if (fixNever) {
+        document.getElementById('fixTime').textContent = 'Never';
+        document.getElementById('fixTotalInt').textContent = 'Increase payment';
+        document.getElementById('fixTotalCost').textContent = 'Must exceed ' + fmtUsdExact(firstMonthInt);
+      } else {
+        document.getElementById('fixTime').textContent = fmtMonths(monthsB);
+        document.getElementById('fixTotalInt').textContent = fmtUsd(intB);
+        document.getElementById('fixTotalCost').textContent = fmtUsd(initialBal + intB);
+      }
+
+      // Render Savings Banner
+      var banner = document.getElementById('savingsBanner');
+      var bTitle = document.getElementById('bannerTitle');
+      var bBig = document.getElementById('bannerBig');
+      var bSub = document.getElementById('bannerSub');
+
+      if (fixNever) {
+        banner.className = 'savings-banner warn';
+        bTitle.textContent = 'Fixed Payment Too Low';
+        bBig.textContent = 'Pay at least ' + fmtUsd(Math.ceil(firstMonthInt + 10)) + '/mo';
+        bSub.textContent = 'Your target payment does not even cover the first month\'s interest (' + fmtUsdExact(firstMonthInt) + ').';
+      } else if (trapNever) {
+        banner.className = 'savings-banner';
+        bTitle.textContent = 'Escape the Debt Trap';
+        bBig.textContent = 'Debt-Free in ' + fmtMonths(monthsB);
+        bSub.textContent = 'At ' + minPct + '% minimum payment, your balance would not clear in 50+ years. Paying ' + fmtUsd(fixedPay) + '/mo caps total interest at ' + fmtUsd(intB) + '.';
+      } else {
+        var savedInt = Math.max(0, intA - intB);
+        var savedMonths = Math.max(0, monthsA - monthsB);
+        banner.className = 'savings-banner';
+        bTitle.textContent = 'Potential Savings With Fixed Payment';
+        bBig.textContent = 'Save ' + fmtUsd(savedInt) + ' in Interest';
+        bSub.textContent = 'You become debt-free ' + fmtMonths(savedMonths) + ' sooner by paying ' + fmtUsd(fixedPay) + '/mo instead of minimums.';
+      }
+
+      var box = document.getElementById('resultBox');
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      if (typeof gtag === 'function') {
+        gtag('event', 'en_cc_payoff_calculate', {
+          balance: Math.round(initialBal),
+          apr: apr
+        });
+      }
+    }
+
+    document.getElementById('calcBtn').addEventListener('click', runCalc);
+    document.querySelectorAll('.boost-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var add = parseFloat(btn.getAttribute('data-add')) || 0;
+        var input = document.getElementById('fixedPay');
+        input.value = (parseFloat(input.value) || 0) + add;
+        runCalc();
+      });
+    });
+  </script>
+</body>
+</html>
