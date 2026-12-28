@@ -1,1 +1,164 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>JunesStory Tools</title></head><body><h1>JunesStory Tools 준비 중</h1></body></html>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JunesStory 금융·지원금 계산기 스튜디오 | 무료 10초 자가진단</title>
+  <meta name="description" content="신용카드 리볼빙 이자 폭탄 계산기, 햇살론 유스 자격·부결 10초 판독기, 영문 신용카드 최소결제 함정 계산기까지 한눈에 이용하는 JunesStory 무료 금융 웹툴 스튜디오입니다.">
+  <link rel="canonical" href="https://tool.junesstory.com/">
+
+  <!-- AdSense 자동광고 -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223602993493521" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S46P2MPZXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S46P2MPZXX');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkjbrl36s6");
+  </script>
+
+  <!-- 무효 트래픽 연속 클릭 방어 (ad_guard) -->
+  <script>
+    (function() {
+      var MAX_CLICKS = 3;
+      var TIME_WINDOW = 60000;
+      var clickData = JSON.parse(sessionStorage.getItem('ad_guard') || '{"count":0,"start":0}');
+      window.addEventListener('blur', function() {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+          var now = Date.now();
+          if (now - clickData.start > TIME_WINDOW) {
+            clickData = { count: 1, start: now };
+          } else {
+            clickData.count += 1;
+          }
+          sessionStorage.setItem('ad_guard', JSON.stringify(clickData));
+          if (clickData.count >= MAX_CLICKS) {
+            alert('비정상적인 반복 클릭이 감지되어 메인 페이지로 이동합니다.');
+            window.location.href = 'https://index001.junesstory.com';
+          }
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0; background: #f8fafc; color: #0f172a;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      line-height: 1.55;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff; padding: 34px 16px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.16); color: #e0f2fe;
+      font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px 0; font-size: 24px; font-weight: 800; letter-spacing: -0.4px; }
+    .hero p { margin: 0 auto; font-size: 14.5px; color: #cbd5e1; max-width: 560px; }
+    .container { max-width: 920px; margin: 28px auto 44px; padding: 0 16px; }
+    .section-label {
+      font-size: 13px; font-weight: 800; color: #1e3a8a; letter-spacing: 0.4px;
+      text-transform: uppercase; margin: 0 0 14px 4px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+    .card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04); display: flex; flex-direction: column;
+      justify-content: space-between; transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: #3b82f6; }
+    .badge {
+      display: inline-block; background: #eff6ff; color: #1d4ed8; font-size: 12px;
+      font-weight: 700; padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; width: fit-content;
+    }
+    .badge.en { background: #f0fdf4; color: #15803d; }
+    .card h2 { font-size: 18px; font-weight: 800; color: #0f172a; margin: 0 0 10px 0; line-height: 1.4; }
+    .card p { font-size: 14px; color: #475569; margin: 0 0 20px 0; }
+    .btn {
+      display: block; text-align: center; background: #1e3a8a; color: #ffffff !important;
+      text-decoration: none; padding: 13px 16px; border-radius: 9px; font-weight: 700; font-size: 14.5px;
+    }
+    .btn:hover { background: #0f172a; }
+    .hub-banner {
+      margin: 32px 0 0 0; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px;
+      padding: 22px 20px; text-align: center;
+    }
+    .hub-banner h3 { margin: 0 0 6px 0; font-size: 17px; font-weight: 800; color: #0f172a; }
+    .hub-banner p { margin: 0 0 16px 0; font-size: 14px; color: #475569; }
+    .hub-btn {
+      display: inline-block; width: 100%; max-width: 420px; background: #0f172a; color: #ffffff !important;
+      text-decoration: none; padding: 14px 20px; border-radius: 10px; font-weight: 800; font-size: 15px;
+    }
+    .hub-btn:hover { background: #1e3a8a; }
+    footer {
+      text-align: center; padding: 24px 16px 48px; font-size: 12px; color: #64748b;
+      border-top: 1px solid #e2e8f0; background: #ffffff;
+    }
+    .disclaimer { max-width: 780px; margin: 0 auto 10px; line-height: 1.6; word-break: keep-all; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="hero-badge">JunesStory Tool Studio</span>
+    <h1>금융 · 정책지원금 10초 계산기 스튜디오</h1>
+    <p>복잡한 약관과 이자 구조를 직접 숫자로 확인하고, 불필요한 손실과 부결을 미리 점검하세요.</p>
+  </header>
+
+  <main class="container">
+    <div class="section-label">Live Financial Tools (3)</div>
+    <div class="grid">
+      <article class="card">
+        <div>
+          <span class="badge">KR · 신용카드 관리</span>
+          <h2>신용카드 리볼빙 이자 폭탄 계산기</h2>
+          <p>최소결제비율과 수수료율을 입력하면 1년 뒤 불어나는 이월 원금과 누적 이자를 10초 만에 시뮬레이션합니다.</p>
+        </div>
+        <a class="btn" href="https://tool.junesstory.com/revolving/" target="_self">리볼빙 이자 계산하기 →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge">KR · 청년 정책금융</span>
+          <h2>햇살론 유스 자격·부결 10초 판독기</h2>
+          <p>만 19~34세 기본 자격과 자주 걸리는 앱컷(부결) 리스크를 먼저 점검하고, 거치·상환기간별 월 납부액을 계산합니다.</p>
+        </div>
+        <a class="btn" href="https://tool.junesstory.com/haetsallon/" target="_self">자격·월 상환액 진단하기 →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="badge en">EN · Global Tool</span>
+          <h2>Credit Card Minimum Payment Trap Calculator</h2>
+          <p>Compare paying only monthly minimums vs. a fixed monthly plan. Calculate your exact debt-free timeline and total interest saved.</p>
+        </div>
+        <a class="btn" href="https://tool.junesstory.com/en/credit-card-payoff/" target="_self">Open Payoff Calculator →</a>
+      </article>
+    </div>
+
+    <section class="hub-banner">
+      <h3>2026 숨은 환급금 · 정부 지원금 통합 안내 센터</h3>
+      <p>건강보험 환급금, 숨은 보험금, 카드 포인트 현금화, 근로장려금, 청년 월세 지원 기준과 신청 절차를 한곳에서 확인하세요.</p>
+      <a class="hub-btn" href="https://index001.junesstory.com/" target="_self">지원금·환급금 통합 센터 바로가기 →</a>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer">본 사이트는 금융 상품 판매·중개 또는 대출 알선 기관이 아니며, 공공·금융 기관의 안내를 바탕으로 순수 정보 제공 및 모의 계산을 목적으로 운영됩니다. 실제 자격 여부, 한도 및 금리는 반드시 해당 공식 기관과 금융사에서 최종 확인하시기 바랍니다.</p>
+    &copy; 2026 JunesStory Tool Studio. All rights reserved.
+  </footer>
+</body>
+</html>
