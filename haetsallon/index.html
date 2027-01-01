@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>2026 햇살론 유스 자격·부결 10초 자가진단 &amp; 월 상환액 계산기 | JunesStory</title>
-  <meta name="description" content="만 19~34세 대학생·취준생·사회초년생을 위한 햇살론 유스 자격 조건, 자주 걸리는 부결 사유 10초 자가진단 및 거치·상환기간별 월 이자·원리금 모의 계산기입니다.">
+  <title>햇살론 유스 자격·부결 10초 자가진단 &amp; 월 상환액 계산기 | JunesStory</title>
+  <meta name="description" content="만 19~34세 대학생·취준생·사회초년생을 위한 햇살론 유스 자격 조건, 자주 걸리는 부결 사유 10초 자가진단 및 거치(최대 6~8년)·상환기간별 월 이자·원리금 모의 계산기입니다.">
   <link rel="canonical" href="https://tool.junesstory.com/haetsallon/">
 
   <!-- AdSense 자동광고 -->
@@ -93,6 +93,7 @@
       font-size: 15px; background: #ffffff; color: #0f172a;
     }
     select:focus, input[type="number"]:focus { outline: none; border-color: #1e3a8a; }
+    .hint { font-size: 12px; color: #64748b; margin-top: 4px; }
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
     .check-list { display: flex; flex-direction: column; gap: 8px; }
@@ -167,9 +168,9 @@
   </div>
 
   <header class="hero">
-    <span class="hero-badge">2026 정책금융 자가진단</span>
+    <span class="hero-badge">정책금융 10초 자가진단 · 2026 확정 기준 반영</span>
     <h1>햇살론 유스 자격·부결 10초 판독기<br>&amp; 월 상환액 계산기</h1>
-    <p>신청 전 자주 걸리는 부결 사유를 먼저 점검하고, 거치·상환기간별 예상 월 부담액을 10초 만에 계산해 보세요.</p>
+    <p>신청 전 자주 걸리는 부결 사유를 먼저 점검하고, 거치(최대 6~8년)·상환기간별 예상 월 부담액을 10초 만에 계산해 보세요.</p>
   </header>
 
   <main class="container">
@@ -234,7 +235,8 @@
         </div>
         <div class="form-group">
           <label class="field-label" for="rate">예상 연 금리+보증료 합계 (%)</label>
-          <input type="number" id="rate" value="4.5" min="1.0" max="15.0" step="0.1">
+          <input type="number" id="rate" value="5.0" min="1.0" max="15.0" step="0.1">
+          <div class="hint">2026 기준 연 5.0% 수준 반영 (조건별 직접 수정 가능)</div>
         </div>
       </div>
 
@@ -248,7 +250,9 @@
             <option value="3">3년</option>
             <option value="4">4년</option>
             <option value="5">5년</option>
-            <option value="6">6년</option>
+            <option value="6">6년 (대학생 최대)</option>
+            <option value="7">7년 (군미필 추가)</option>
+            <option value="8">8년 (군미필 최대)</option>
           </select>
         </div>
         <div class="form-group">
@@ -302,7 +306,7 @@
 
     <!-- 하단 정보 및 FAQ (콘텐츠 품질 방어) -->
     <section class="card">
-      <h2 class="section-title">햇살론 유스 기본 자격 핵심 요약</h2>
+      <h2 class="section-title">햇살론 유스 기본 자격 핵심 요약 (2026 확정 기준)</h2>
       <table class="info-table">
         <tr>
           <th>연령 · 소득</th>
@@ -313,12 +317,16 @@
           <td>취업준비생(대학생·대학원생·미취업 청년) 또는 중소기업 재직 1년 이하 사회초년생</td>
         </tr>
         <tr>
-          <th>지원 한도</th>
-          <td>1인당 평생 최대 1,200만 원 (일반생활자금·특정용도자금 구분 적용)</td>
+          <th>지원 한도 · 금리</th>
+          <td>1인당 평생 최대 1,200만 원 / 연 5.0% 수준(금리·보증료 포함, 대상 유형별 차이)</td>
+        </tr>
+        <tr>
+          <th>거치 · 상환기간</th>
+          <td>대학생 최대 6년(군미필 최대 8년) 거치 + 최대 7년 분할 상환</td>
         </tr>
         <tr>
           <th>신청 경로</th>
-          <td>서민금융진흥원 '서민금융 잇다' 앱 보증 신청 → 금융교육 이수 → 협약 은행 대출 실행</td>
+          <td>서민금융진흥원 '서민금융 잇다' 앱 보증 신청 → 금융교육 이수 → 협약 은행 8곳 대출 실행</td>
         </tr>
       </table>
 
@@ -329,18 +337,18 @@
       </div>
       <div class="faq-item">
         <div class="faq-q">Q2. 거치기간을 길게 잡으면 유리한가요?</div>
-        <p class="faq-a">거치기간 동안은 원금을 갚지 않고 이자만 내므로 당장의 월 현금흐름 부담은 줄어듭니다. 다만 거치기간이 길수록 전체 이자 총액과 보증료 부담이 함께 늘어나므로 취업·소득 시점에 맞춰 설정하는 것이 유리합니다.</p>
+        <p class="faq-a">대학생은 최대 6년(군미필 최대 8년)까지 거치기간을 설정할 수 있으며, 거치기간에는 이자만 내므로 당장의 월 부담은 줄어듭니다. 다만 거치기간이 길수록 전체 이자 총액과 보증료 부담이 함께 늘어나므로 취업·소득 시점에 맞춰 설정하는 것이 유리합니다.</p>
       </div>
       <div class="faq-item">
         <div class="faq-q">Q3. 중도에 여유 자금이 생기면 미리 갚아도 되나요?</div>
-        <p class="faq-a">햇살론 유스는 중도상환수수료 부담 없이 상환할 수 있는 정책금융 상품으로 안내되며, 조기 상환 시 남은 기간에 해당하는 보증료 환급 여부 등 세부 규정은 서민금융진흥원 공식 안내에서 확인하는 것이 정확합니다.</p>
+        <p class="faq-a">햇살론 유스는 중도상환수수료 부담 없이 상환할 수 있는 정책금융 상품으로 안내되며, 조기 상환 시 남은 기간에 해당하는 보증료 환급 여부 및 협약 은행 8곳별 세부 조건은 서민금융진흥원 공식 안내에서 확인하는 것이 정확합니다.</p>
       </div>
     </section>
   </main>
 
   <footer>
     <p class="disclaimer">본 사이트는 금융 상품 판매·중개 또는 대출 알선 기관이 아니며, 공공·금융 기관의 안내를 바탕으로 순수 정보 제공 및 모의 계산을 목적으로 운영됩니다. 실제 자격 여부, 한도, 적용 금리 및 보증료율은 시점과 개인 심사 기준에 따라 달라질 수 있으므로 반드시 서민금융진흥원(서민금융 잇다) 및 협약 은행에서 최종 확인하시기 바랍니다.</p>
-    &copy; 2026 JunesStory Tool Studio. All rights reserved.
+    &copy; 2027 JunesStory Tool Studio. All rights reserved.
   </footer>
 
   <script>
@@ -361,7 +369,7 @@
       if (amountMan < 10) amountMan = 10;
       if (amountMan > 1200) amountMan = 1200;
       var ratePct = parseFloat(document.getElementById('rate').value);
-      if (isNaN(ratePct) || ratePct < 0) ratePct = 4.5;
+      if (isNaN(ratePct) || ratePct < 0) ratePct = 5.0;
       var graceYears = parseInt(document.getElementById('grace').value, 10) || 0;
       var repayYears = parseInt(document.getElementById('repay').value, 10) || 3;
 
