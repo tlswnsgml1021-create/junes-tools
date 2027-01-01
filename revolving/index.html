@@ -52,6 +52,9 @@
       text-decoration: none;
       font-weight: 700;
     }
+    .top-bar a.brand-link {
+      color: #e2e8f0;
+    }
     .hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
@@ -235,12 +238,59 @@
       font-size: 14px;
       color: #1e3a8a;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 0;
       word-break: keep-all;
     }
     .save-banner strong {
       font-size: 18px;
       color: #1d4ed8;
+    }
+
+    /* 결과 직하단 _self 교차 CTA (28px 안전 여백 확보) */
+    .result-cta-stack {
+      margin: 26px 0 22px;
+      text-align: center;
+    }
+    .cta-wrap {
+      margin: 32px 0;
+      text-align: center;
+    }
+    .cta-caption {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+    }
+    .cta-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 460px;
+      background: #1e3a8a;
+      color: #ffffff !important;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 15px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
+    }
+    .cta-btn:hover { background: #0f172a; }
+    .cta-btn-sub {
+      display: inline-block;
+      width: 100%;
+      max-width: 460px;
+      margin-top: 12px;
+      background: #ffffff;
+      color: #1e3a8a !important;
+      border: 1.5px solid #1e3a8a;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+    .cta-btn-sub:hover {
+      background: #eff6ff;
     }
 
     /* 순수 CSS 막대 차트 */
@@ -289,32 +339,6 @@
       margin: 12px 0 0;
       word-break: keep-all;
     }
-
-    /* 2026 안전 CTA 버튼 (여백 32px 강제 확보, 정적 고대비) */
-    .cta-wrap {
-      margin: 32px 0;
-      text-align: center;
-    }
-    .cta-caption {
-      font-size: 13px;
-      color: #475569;
-      font-weight: 700;
-      margin: 0 0 10px 0;
-    }
-    .cta-btn {
-      display: inline-block;
-      width: 100%;
-      max-width: 460px;
-      background: #1e3a8a;
-      color: #ffffff !important;
-      font-size: 16px;
-      font-weight: 800;
-      padding: 15px 22px;
-      border-radius: 10px;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.22);
-    }
-    .cta-btn:hover { background: #0f172a; }
 
     /* 하단 정보·FAQ 영역 (애드센스 콘텐츠 품질 방어) */
     .guide h2 {
@@ -384,7 +408,7 @@
 <body>
 
   <nav class="top-bar">
-    <span>JunesStory 금융 계산기</span>
+    <a class="brand-link" href="https://tool.junesstory.com/" target="_self">← JunesStory 계산기</a>
     <a href="https://index001.junesstory.com/#aros3" target="_self">금융 안내 센터 →</a>
   </nav>
 
@@ -503,6 +527,17 @@
         <strong>약 <span id="resSave">0원</span>의 불필요한 이자</strong>를 아낄 수 있습니다. (중도상환수수료 0원)
       </div>
 
+      <!-- 결과 직하단 _self 교차 CTA (post002/post001 -> 전면광고 발동) -->
+      <div class="result-cta-stack">
+        <p class="cta-caption">이월 잔액까지 깔끔하게 없애는 공식 해지 순서</p>
+        <a class="cta-btn" href="https://post002.junesstory.com/2026/11/card-revolving-cancel-2026.html" target="_self">
+          해지·선결제 3단계 확인 →
+        </a>
+        <a class="cta-btn-sub" href="https://post001.junesstory.com/2026/11/card-revolving-risk-2026.html" target="_self">
+          수수료율·신용 영향 확인 →
+        </a>
+      </div>
+
       <div class="chart-title">개월별 이월 잔액(남은 빚) 변화 추이</div>
       <div id="chartArea"></div>
 
@@ -510,14 +545,6 @@
         ※ 본 결과는 매월 약정 결제비율만큼 원금을 상환하고 남은 이월 잔액에 월할 이자(연 이자율 ÷ 12)가 부과되는 단순 시뮬레이션 추정치입니다. 실제 카드사 청구액은 일할 계산(365일 기준), 최소결제금액 하한선, 결제일별 신용공여기간에 따라 달라질 수 있습니다.
       </p>
     </section>
-
-    <!-- 1차 교차 CTA (post002로 _self 이동 -> 전면광고 발동) -->
-    <div class="cta-wrap">
-      <p class="cta-caption">이월 잔액까지 깔끔하게 없애는 공식 해지 순서</p>
-      <a class="cta-btn" href="https://post002.junesstory.com/2026/11/card-revolving-cancel-2026.html" target="_self">
-        해지·선결제 3단계 확인 →
-      </a>
-    </div>
 
     <!-- 하단 정보 및 FAQ (애드센스 콘텐츠 품질 및 SEO 방어) -->
     <article class="card guide">
@@ -569,11 +596,11 @@
       </div>
     </article>
 
-    <!-- 2차 교차 CTA (post001로 _self 이동) -->
+    <!-- 하단 교차 CTA (끝까지 읽은 독자용 _self 이동) -->
     <div class="cta-wrap">
-      <p class="cta-caption">리볼빙과 일반 할부의 금리·신용점수 영향 비교</p>
-      <a class="cta-btn" href="https://post001.junesstory.com/2026/11/card-revolving-risk-2026.html" target="_self">
-        수수료율·신용 영향 확인 →
+      <p class="cta-caption">지금 바로 카드사 앱에서 리볼빙 정리하기</p>
+      <a class="cta-btn" href="https://post002.junesstory.com/2026/11/card-revolving-cancel-2026.html" target="_self">
+        해지·선결제 3단계 확인 →
       </a>
     </div>
   </main>
@@ -582,7 +609,7 @@
     <p class="footer-disclaimer">
       본 사이트는 금융 상품 판매·중개 또는 대출 알선 기관이 아니며, 공공·금융 기관의 안내를 바탕으로 순수 정보 제공 및 계산 시뮬레이션을 목적으로 운영됩니다. 실제 수수료율과 청구 금액은 반드시 이용 중인 카드사 공식 앱 및 고객센터에서 확인하시기 바랍니다.
     </p>
-    &copy; 2026 JunesStory Tools. All rights reserved.
+    &copy; 2027 JunesStory Tools. All rights reserved.
   </footer>
 
   <script>
