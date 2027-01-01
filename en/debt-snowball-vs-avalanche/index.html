@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debt Snowball vs. Avalanche Calculator (Compare Interest &amp; First Win) | JunesStory Tools</title>
+  <meta name="description" content="Compare the Debt Snowball vs. Debt Avalanche payoff methods side by side. See exact total interest saved, debt-free timeline, and how fast you knock out your first balance." />
+  <link rel="canonical" href="https://tool.junesstory.com/en/debt-snowball-vs-avalanche/" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223602993493521" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S46P2MPZXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S46P2MPZXX');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkjbrl36s6");
+  </script>
+
+  <!-- ad_guard: Invalid Click Protection -->
+  <script>
+    (function() {
+      var MAX_CLICKS = 3;
+      var TIME_WINDOW = 60000;
+      var clickData = JSON.parse(sessionStorage.getItem('ad_guard') || '{"count":0,"start":0}');
+      window.addEventListener('blur', function() {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+          var now = Date.now();
+          if (now - clickData.start > TIME_WINDOW) {
+            clickData = { count: 1, start: now };
+          } else {
+            clickData.count += 1;
+          }
+          sessionStorage.setItem('ad_guard', JSON.stringify(clickData));
+          if (clickData.count >= MAX_CLICKS) {
+            alert('Unusual repeated clicks detected. Redirecting to the main studio page.');
+            window.location.href = 'https://tool.junesstory.com/';
+          }
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .top-nav a:hover { color: #ffffff; }
+    .container {
+      max-width: 860px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .hero {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      background: #f0fdf4;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: #475569;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      font-size: 19px;
+      color: #0f172a;
+      margin: 0 0 14px;
+    }
+    .debt-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 0.85fr 0.9fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .debt-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #0f172a;
+      background: #fff;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #1e3a8a;
+    }
+    .remove-btn {
+      padding: 10px 11px;
+      border: 1px solid #fca5a5;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .remove-btn:hover { background: #fee2e2; }
+    .row-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .add-btn {
+      padding: 9px 14px;
+      border: 1.5px solid #1e3a8a;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: #dbeafe; }
+    .extra-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+    .extra-box label {
+      display: block;
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .extra-box input {
+      width: 100%;
+      max-width: 260px;
+      padding: 10px 12px;
+      border: 1.5px solid #1e3a8a;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .extra-hint {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 6px;
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 15px 20px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .calc-btn:hover { background: #0f172a; }
+
+    /* Result Box */
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 12px;
+      border: 2px solid #1e3a8a;
+      background: #f8fafc;
+    }
+    .summary-banner {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .summary-banner.warn {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+    .summary-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .summary-big {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+    .summary-sub {
+      font-size: 13.5px;
+      margin: 0;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 600px) {
+      .compare-grid { grid-template-columns: 1fr; }
+    }
+    .plan-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1.5px solid #cbd5e1;
+    }
+    .plan-card.avalanche { border-color: #2563eb; background: #eff6ff; }
+    .plan-card.snowball { border-color: #059669; background: #ecfdf5; }
+    .plan-badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .badge-av { background: #1d4ed8; color: #ffffff; }
+    .badge-sn { background: #047857; color: #ffffff; }
+    .plan-head {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: #0f172a;
+    }
+    .plan-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.12);
+    }
+    .plan-row:last-child { border-bottom: none; }
+    .order-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 13.5px;
+      color: #334155;
+      margin-top: 12px;
+    }
+
+    /* Post-Result _self Cross-Navigation CTAs (30px safety margin) */
+    .cta-stack {
+      margin: 30px 0 6px;
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid #cbd5e1;
+    }
+    .cta-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      margin: 0 0 10px;
+    }
+    .cta-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .cta-btn:hover { background: #1e3a8a; }
+    .cta-btn-sub {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 10px;
+      background: #ffffff;
+      color: #1e3a8a !important;
+      border: 1.5px solid #1e3a8a;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+    .cta-btn-sub:hover { background: #eff6ff; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 13px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 5px;
+      font-size: 14.5px;
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+    }
+    footer {
+      max-width: 860px;
+      margin: 0 auto 48px;
+      padding: 20px 16px 0;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .disclaimer {
+      max-width: 740px;
+      margin: 0 auto 10px;
+      line-height: 1.6;
+    }
+    @media (max-width: 680px) {
+      .debt-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .debt-row .name-field { grid-column: 1 / -1; }
+      .debt-row .remove-btn { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="https://tool.junesstory.com/" target="_self">← JunesStory Tool Studio</a>
+    <a href="https://tool.junesstory.com/en/credit-card-payoff/" target="_self">Minimum Payment Trap Tool →</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Multi-Card Debt Strategy · Free Simulator</span>
+      <h1>Debt Snowball vs. Avalanche Payoff Calculator</h1>
+      <p class="subtitle">Compare paying off your smallest balance first (Snowball) against targeting your highest APR first (Avalanche)—including total interest saved, payoff date, and how fast you score your first $0 win.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Enter Your Debts &amp; Extra Monthly Budget</h2>
+      <div id="debtsContainer"></div>
+
+      <div class="row-actions">
+        <button type="button" class="add-btn" id="addDebtBtn">+ Add Another Debt</button>
+        <span style="font-size:12.5px; color:#64748b;">Supports up to 8 credit cards or loans</span>
+      </div>
+
+      <div class="extra-box">
+        <label for="extraPay">Extra Monthly Payment Above Minimums ($)</label>
+        <input type="number" id="extraPay" value="200" min="0" step="25" />
+        <div class="extra-hint">As each debt is paid off, its freed minimum payment automatically rolls over into the next target debt.</div>
+      </div>
+
+      <button type="button" class="calc-btn" id="calcBtn">Compare Snowball vs. Avalanche</button>
+
+      <div class="result-box" id="resultBox" aria-live="polite">
+        <div class="summary-banner" id="summaryBanner">
+          <div class="summary-title" id="summaryTitle">Strategy Comparison</div>
+          <div class="summary-big" id="summaryBig">-</div>
+          <p class="summary-sub" id="summarySub"></p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="plan-card avalanche">
+            <span class="plan-badge badge-av">Lowest Interest Cost</span>
+            <h3 class="plan-head">Debt Avalanche (Highest APR First)</h3>
+            <div class="plan-row"><span>Debt-Free Timeline</span><strong id="avTime">-</strong></div>
+            <div class="plan-row"><span>Total Interest Paid</span><strong id="avInt">-</strong></div>
+            <div class="plan-row"><span>Total Paid</span><strong id="avTotal">-</strong></div>
+            <div class="plan-row"><span>First Card Paid Off</span><strong id="avFirst">-</strong></div>
+          </div>
+
+          <div class="plan-card snowball">
+            <span class="plan-badge badge-sn">Fastest Quick Win</span>
+            <h3 class="plan-head">Debt Snowball (Smallest Balance First)</h3>
+            <div class="plan-row"><span>Debt-Free Timeline</span><strong id="snTime">-</strong></div>
+            <div class="plan-row"><span>Total Interest Paid</span><strong id="snInt">-</strong></div>
+            <div class="plan-row"><span>Total Paid</span><strong id="snTotal">-</strong></div>
+            <div class="plan-row"><span>First Card Paid Off</span><strong id="snFirst">-</strong></div>
+          </div>
+        </div>
+
+        <div class="order-box" id="orderBox"></div>
+
+        <!-- Immediate Post-Result _self Cross-Navigation CTAs -->
+        <div class="cta-stack">
+          <p class="cta-caption">Want to cut your highest APR to 0% or see how paydown lifts your credit ratio?</p>
+          <a href="https://tool.junesstory.com/en/balance-transfer-calculator/" target="_self" class="cta-btn">
+            Check 0% APR Balance Transfer Break-Even →
+          </a>
+          <a href="https://tool.junesstory.com/en/credit-utilization-calculator/" target="_self" class="cta-btn-sub">
+            Calculate 30% / 10% Credit Utilization Paydown →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Debt Snowball vs. Debt Avalanche: Key Differences</h2>
+      <p>Both strategies keep your total monthly debt budget fixed by rolling over paid-off minimum payments into the next account. The only difference is the order in which you attack your balances.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Debt Avalanche</th>
+            <th>Debt Snowball</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Target Priority</strong></td>
+            <td>Highest APR (interest rate) first</td>
+            <td>Smallest dollar balance first</td>
+          </tr>
+          <tr>
+            <td><strong>Mathematical Advantage</strong></td>
+            <td>Always pays the least total interest</td>
+            <td>Usually costs slightly more in interest</td>
+          </tr>
+          <tr>
+            <td><strong>Psychological Advantage</strong></td>
+            <td>First payoff can take longer if high-APR card is large</td>
+            <td>Eliminates an entire bill quickly to build momentum</td>
+          </tr>
+          <tr>
+            <td><strong>Best Suited For</strong></td>
+            <td>Wide APR gaps (e.g., 28% card vs. 12% loan)</td>
+            <td>Multiple small balances causing payment fatigue</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q">1. How much more does Debt Snowball cost than Debt Avalanche?</div>
+        <p class="faq-a">It depends on the APR spread between your cards. When interest rates are similar (within 2%–3%), the difference is often small. When a large balance carries a 26%–29% APR while a small card sits at 15%, Avalanche can save hundreds or thousands of dollars.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">2. What is the "rollover" effect in both strategies?</div>
+        <p class="faq-a">Once your first target card hits $0, you do not lower your monthly budget—you add that card's old minimum payment to your extra payment for the next card. That snowballing payment accelerates each remaining payoff.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">3. Can I combine Debt Avalanche with a 0% APR balance transfer?</div>
+        <p class="faq-a">Yes. Moving your highest-APR balance onto a 0% intro APR card (after verifying the 3%–5% transfer fee breaks even) can slash interest dramatically while you focus extra payments on clearing the balance before the promo expires.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">4. Should I stop using my credit cards while running this payoff plan?</div>
+        <p class="faq-a">Yes. This calculator assumes no new purchases are added to the cards. Adding new spending resets your progress and triggers immediate interest charges on cards carrying a revolving balance.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer"><strong>Disclaimer:</strong> This calculator is provided for informational and educational simulation purposes only and does not constitute financial, credit, or legal advice. Calculations use standard monthly APR/12 compounding and assume fixed minimum payments with no new purchases or late fees. Verify actual statement terms with your lenders.</p>
+    <p>&copy; 2027 JunesStory Tool Studio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function() {
+      var container = document.getElementById('debtsContainer');
+      var addBtn = document.getElementById('addDebtBtn');
+      var calcBtn = document.getElementById('calcBtn');
+      var MAX_DEBTS = 8;
+
+      var defaultDebts = [
+        { name: 'Retail Store Card', bal: 1200, apr: 18.90, min: 35 },
+        { name: 'Main Credit Card', bal: 5500, apr: 26.99, min: 135 },
+        { name: 'Travel Card', bal: 3200, apr: 22.49, min: 80 }
+      ];
+
+      function fmtMoney(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function fmtMonths(m) {
+        if (m <= 0) return '0 mo';
+        var yrs = Math.floor(m / 12);
+        var rem = m % 12;
+        if (yrs === 0) return rem + ' mo';
+        if (rem === 0) return yrs + (yrs === 1 ? ' yr' : ' yrs');
+        return yrs + (yrs === 1 ? ' yr ' : ' yrs ') + rem + ' mo';
+      }
+
+      function createRow(name, bal, apr, minPay) {
+        var row = document.createElement('div');
+        row.className = 'debt-row';
+        row.innerHTML =
+          '<div class="field name-field">' +
+            '<label>Debt Name</label>' +
+            '<input type="text" class="inp-name" value="' + name.replace(/"/g, '&quot;') + '" placeholder="e.g. Visa Card" />' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Balance ($)</label>' +
+            '<input type="number" class="inp-bal" min="0" step="50" value="' + bal + '" />' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>APR (%)</label>' +
+            '<input type="number" class="inp-apr" min="0" max="60" step="0.1" value="' + apr + '" />' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Min Pay ($)</label>' +
+            '<input type="number" class="inp-min" min="0" step="5" value="' + minPay + '" />' +
+          '</div>' +
+          '<button type="button" class="remove-btn">Remove</button>';
+
+        row.querySelector('.remove-btn').addEventListener('click', function() {
+          if (container.querySelectorAll('.debt-row').length <= 1) {
+            alert('At least one debt is required.');
+            return;
+          }
+          row.remove();
+        });
+        container.appendChild(row);
+      }
+
+      defaultDebts.forEach(function(d) { createRow(d.name, d.bal, d.apr, d.min); });
+
+      addBtn.addEventListener('click', function() {
+        var count = container.querySelectorAll('.debt-row').length;
+        if (count >= MAX_DEBTS) {
+          alert('You can compare up to ' + MAX_DEBTS + ' debts at once.');
+          return;
+        }
+        createRow('Card ' + (count + 1), 1500, 21.99, 45);
+      });
+
+      function simulate(inputDebts, extraPay, mode) {
+        var debts = inputDebts.map(function(d) {
+          return { name: d.name, bal: d.bal, apr: d.apr, min: d.min, paidMonth: null };
+        });
+
+        var totalBudget = extraPay + debts.reduce(function(acc, d) { return acc + d.min; }, 0);
+        var initialPrincipal = debts.reduce(function(acc, d) { return acc + d.bal; }, 0);
+        var totalInterest = 0;
+        var months = 0;
+        var firstWin = null;
+        var payoffOrder = [];
+        var MAX_M = 600;
+
+        while (months < MAX_M) {
+          var active = debts.filter(function(d) { return d.bal > 0.01; });
+          if (active.length === 0) break;
+
+          months++;
+          var monthIntSum = 0;
+          active.forEach(function(d) {
+            var interest = d.bal * ((d.apr / 100) / 12);
+            d.bal += interest;
+            totalInterest += interest;
+            monthIntSum += interest;
+          });
+
+          if (months === 1 && totalBudget <= monthIntSum + 0.01) {
+            return { never: true, minNeeded: Math.ceil(monthIntSum + 25) };
+          }
+
+          var remaining = totalBudget;
+
+          // 1. Pay minimum on every active debt
+          active.forEach(function(d) {
+            var pay = Math.min(d.bal, d.min, remaining);
+            d.bal -= pay;
+            remaining -= pay;
+            if (d.bal <= 0.01 && d.paidMonth === null) {
+              d.bal = 0;
+              d.paidMonth = months;
+              payoffOrder.push(d.name + ' (Mo ' + months + ')');
+              if (!firstWin) firstWin = { name: d.name, month: months };
+            }
+          });
+
+          // 2. Apply remaining rollover + extra budget by strategy
+          if (remaining > 0.01) {
+            var targets = debts.filter(function(d) { return d.bal > 0.01; });
+            if (mode === 'snowball') {
+              targets.sort(function(a, b) { return (a.bal - b.bal) || (b.apr - a.apr); });
+            } else {
+              targets.sort(function(a, b) { return (b.apr - a.apr) || (a.bal - b.bal); });
+            }
+            for (var i = 0; i < targets.length; i++) {
+              if (remaining <= 0.01) break;
+              var t = targets[i];
+              var addPay = Math.min(t.bal, remaining);
+              t.bal -= addPay;
+              remaining -= addPay;
+              if (t.bal <= 0.01 && t.paidMonth === null) {
+                t.bal = 0;
+                t.paidMonth = months;
+                payoffOrder.push(t.name + ' (Mo ' + months + ')');
+                if (!firstWin) firstWin = { name: t.name, month: months };
+              }
+            }
+          }
+        }
+
+        var stillLeft = debts.some(function(d) { return d.bal > 0.01; });
+        if (stillLeft) {
+          return { never: true, minNeeded: Math.ceil(totalBudget + 50) };
+        }
+
+        return {
+          never: false,
+          months: months,
+          totalInterest: totalInterest,
+          totalPaid: initialPrincipal + totalInterest,
+          firstWin: firstWin,
+          payoffOrder: payoffOrder
+        };
+      }
+
+      calcBtn.addEventListener('click', function() {
+        var rows = container.querySelectorAll('.debt-row');
+        var debts = [];
+        rows.forEach(function(r, idx) {
+          var name = (r.querySelector('.inp-name').value || ('Debt ' + (idx + 1))).trim();
+          var bal = Math.max(0, parseFloat(r.querySelector('.inp-bal').value) || 0);
+          var apr = Math.max(0, parseFloat(r.querySelector('.inp-apr').value) || 0);
+          var min = Math.max(0, parseFloat(r.querySelector('.inp-min').value) || 0);
+          if (bal > 0) debts.push({ name: name, bal: bal, apr: apr, min: min });
+        });
+
+        var extraPay = Math.max(0, parseFloat(document.getElementById('extraPay').value) || 0);
+        if (debts.length === 0) {
+          alert('Please enter at least one debt with a positive balance.');
+          return;
+        }
+
+        var av = simulate(debts, extraPay, 'avalanche');
+        var sn = simulate(debts, extraPay, 'snowball');
+
+        var banner = document.getElementById('summaryBanner');
+        var sTitle = document.getElementById('summaryTitle');
+        var sBig = document.getElementById('summaryBig');
+        var sSub = document.getElementById('summarySub');
+        var orderBox = document.getElementById('orderBox');
+
+        if (av.never || sn.never) {
+          banner.className = 'summary-banner warn';
+          sTitle.textContent = 'Monthly Budget Too Low';
+          sBig.textContent = 'Increase Monthly Payment to Cover Interest';
+          sSub.textContent = 'Your combined minimum payments + extra budget do not shrink your balances within 50 years. Try raising your total monthly payment above ' + fmtMoney((av.minNeeded || sn.minNeeded || 300)) + '/mo.';
+          ['avTime','avInt','avTotal','avFirst','snTime','snInt','snTotal','snFirst'].forEach(function(id) {
+            document.getElementById(id).textContent = 'N/A';
+          });
+          orderBox.innerHTML = 'Tip: Increase the <strong>Extra Monthly Payment</strong> box above and recalculate.';
+        } else {
+          var intDiff = Math.max(0, sn.totalInterest - av.totalInterest);
+          var monthDiff = Math.max(0, sn.months - av.months);
+          var firstWinDiff = (av.firstWin && sn.firstWin) ? (av.firstWin.month - sn.firstWin.month) : 0;
+
+          banner.className = 'summary-banner';
+          if (intDiff >= 1) {
+            sTitle.textContent = 'Mathematical Winner: Debt Avalanche';
+            sBig.textContent = 'Avalanche Saves ' + fmtMoney(intDiff) + ' in Interest';
+            sSub.textContent =
+              (monthDiff > 0 ? 'Finishes ' + fmtMonths(monthDiff) + ' sooner overall. ' : 'Same payoff timeline overall. ') +
+              (firstWinDiff > 0 ? 'However, Snowball knocks out your first debt ' + firstWinDiff + ' mo faster for an early psychological win.' : 'Both methods score your first payoff in the same month.');
+          } else {
+            sTitle.textContent = 'Tie Result';
+            sBig.textContent = 'Both Strategies Cost the Same';
+            sSub.textContent = 'Your smallest debt also carries the highest APR, so Snowball and Avalanche follow the exact same payoff path (' + fmtMonths(av.months) + ').';
+          }
+
+          document.getElementById('avTime').textContent = fmtMonths(av.months);
+          document.getElementById('avInt').textContent = fmtMoney(av.totalInterest);
+          document.getElementById('avTotal').textContent = fmtMoney(av.totalPaid);
+          document.getElementById('avFirst').textContent = av.firstWin ? ('Mo ' + av.firstWin.month + ' (' + av.firstWin.name + ')') : '-';
+
+          document.getElementById('snTime').textContent = fmtMonths(sn.months);
+          document.getElementById('snInt').textContent = fmtMoney(sn.totalInterest);
+          document.getElementById('snTotal').textContent = fmtMoney(sn.totalPaid);
+          document.getElementById('snFirst').textContent = sn.firstWin ? ('Mo ' + sn.firstWin.month + ' (' + sn.firstWin.name + ')') : '-';
+
+          orderBox.innerHTML =
+            '<strong>Avalanche Payoff Order:</strong> ' + av.payoffOrder.join(' → ') + '<br/>' +
+            '<strong>Snowball Payoff Order:</strong> ' + sn.payoffOrder.join(' → ');
+        }
+
+        var box = document.getElementById('resultBox');
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (typeof gtag === 'function') {
+          gtag('event', 'en_snowball_avalanche_calc', {
+            debt_count: debts.length,
+            extra_pay: Math.round(extraPay)
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
