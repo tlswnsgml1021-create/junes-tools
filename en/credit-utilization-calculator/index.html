@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credit Card Utilization Paydown Calculator (Hit 30% &amp; 10% Fast) | JunesStory Tools</title>
+  <meta name="description" content="Calculate your overall and per-card credit utilization ratio. Find the exact dollar amount to pay before your statement closing date to drop under 30% or 10% utilization." />
+  <link rel="canonical" href="https://tool.junesstory.com/en/credit-utilization-calculator/" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223602993493521" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S46P2MPZXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S46P2MPZXX');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkjbrl36s6");
+  </script>
+
+  <!-- ad_guard: Invalid Click Protection -->
+  <script>
+    (function() {
+      var MAX_CLICKS = 3;
+      var TIME_WINDOW = 60000;
+      var clickData = JSON.parse(sessionStorage.getItem('ad_guard') || '{"count":0,"start":0}');
+      window.addEventListener('blur', function() {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+          var now = Date.now();
+          if (now - clickData.start > TIME_WINDOW) {
+            clickData = { count: 1, start: now };
+          } else {
+            clickData.count += 1;
+          }
+          sessionStorage.setItem('ad_guard', JSON.stringify(clickData));
+          if (clickData.count >= MAX_CLICKS) {
+            alert('Unusual repeated clicks detected. Redirecting to the main studio page.');
+            window.location.href = 'https://tool.junesstory.com/';
+          }
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .top-nav a:hover { color: #ffffff; }
+    .container {
+      max-width: 840px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .hero {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      background: #f0fdf4;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: #475569;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      font-size: 19px;
+      color: #0f172a;
+      margin: 0 0 14px;
+    }
+    .card-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+    .card-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #0f172a;
+      background: #fff;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: #1e3a8a;
+    }
+    .remove-btn {
+      padding: 10px 12px;
+      border: 1px solid #fca5a5;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .remove-btn:hover { background: #fee2e2; }
+    .row-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .add-btn {
+      padding: 9px 14px;
+      border: 1.5px solid #1e3a8a;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: #dbeafe; }
+    .calc-btn-wrap {
+      margin: 26px 0 4px;
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 15px 20px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .calc-btn:hover { background: #0f172a; }
+
+    /* Result Box */
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 12px;
+      border: 2px solid #1e3a8a;
+      background: #f8fafc;
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .pill-great { background: #dcfce7; color: #15803d; }
+    .pill-good { background: #dbeafe; color: #1d4ed8; }
+    .pill-warn { background: #fef3c7; color: #b45309; }
+    .pill-danger { background: #fee2e2; color: #b91c1c; }
+
+    .verdict {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      color: #0f172a;
+    }
+    .bar-wrap {
+      margin: 10px 0 18px;
+    }
+    .bar-track {
+      position: relative;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .bar-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .metric {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .metric-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .metric-val.blue { color: #1d4ed8; }
+    .metric-val.green { color: #15803d; }
+
+    .mini-table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 10px;
+      text-align: left;
+    }
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .tag-high { color: #b91c1c; font-weight: 800; }
+    .tag-ok { color: #15803d; font-weight: 700; }
+
+    .tip-box {
+      font-size: 14px;
+      color: #334155;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-top: 14px;
+    }
+
+    /* Post-Result _self Cross-Navigation CTAs (30px safety margin) */
+    .cta-stack {
+      margin: 30px 0 6px;
+      text-align: center;
+    }
+    .cta-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      margin: 0 0 10px;
+    }
+    .cta-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .cta-btn:hover { background: #1e3a8a; }
+    .cta-btn-sub {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 10px;
+      background: #ffffff;
+      color: #1e3a8a !important;
+      border: 1.5px solid #1e3a8a;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+    .cta-btn-sub:hover { background: #eff6ff; }
+
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 13px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 5px;
+      font-size: 14.5px;
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+    }
+    footer {
+      max-width: 840px;
+      margin: 0 auto 48px;
+      padding: 20px 16px 0;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .disclaimer {
+      max-width: 740px;
+      margin: 0 auto 10px;
+      line-height: 1.6;
+    }
+    @media (max-width: 620px) {
+      .card-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .card-row .name-field {
+        grid-column: 1 / -1;
+      }
+      .card-row .remove-btn {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="https://tool.junesstory.com/" target="_self">← JunesStory Tool Studio</a>
+    <a href="https://tool.junesstory.com/en/balance-transfer-calculator/" target="_self">0% APR Balance Transfer Tool →</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Credit Score &amp; Debt Tool · Multi-Card Simulator</span>
+      <h1>Credit Card Utilization Paydown Calculator</h1>
+      <p class="subtitle">Check both your overall and per-card credit utilization ratios—and see the exact dollar amount to pay before your statement closing date to drop under 30% or 10%.</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Enter Your Credit Cards</h2>
+      <div id="cardsContainer"></div>
+
+      <div class="row-actions">
+        <button type="button" class="add-btn" id="addCardBtn">+ Add Another Card</button>
+        <span style="font-size:12.5px; color:#64748b;">Supports up to 8 revolving cards</span>
+      </div>
+
+      <div class="calc-btn-wrap">
+        <button type="button" class="calc-btn" id="calcBtn">Calculate Paydown Plan (30% &amp; 10%)</button>
+      </div>
+
+      <div class="result-box" id="resultBox" aria-live="polite">
+        <span class="status-pill" id="statusPill">Checking...</span>
+        <p class="verdict" id="verdictText"></p>
+
+        <div class="bar-wrap">
+          <div class="bar-track">
+            <div class="bar-fill" id="utilBar"></div>
+          </div>
+          <div class="bar-scale">
+            <span>0%</span>
+            <span>10% (Ideal)</span>
+            <span>30% (Target)</span>
+            <span>50%+</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <div class="metric-label">Overall Utilization</div>
+            <div class="metric-val" id="overallPct">0%</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Paydown to Hit 30%</div>
+            <div class="metric-val blue" id="payTo30">$0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Paydown to Hit 10%</div>
+            <div class="metric-val green" id="payTo10">$0</div>
+          </div>
+          <div class="metric">
+            <div class="metric-label">Limit Increase for 30%</div>
+            <div class="metric-val" id="limitBoost">$0</div>
+          </div>
+        </div>
+
+        <div class="mini-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Card</th>
+                <th>Balance / Limit</th>
+                <th>Card Ratio</th>
+                <th>Pay to Hit 30%</th>
+              </tr>
+            </thead>
+            <tbody id="cardBreakdown"></tbody>
+          </table>
+        </div>
+
+        <div class="tip-box" id="tipBox"></div>
+
+        <!-- Immediate Post-Result _self Cross-Navigation CTAs -->
+        <div class="cta-stack">
+          <p class="cta-caption">Carrying high-APR balances? Test your payoff options next:</p>
+          <a href="https://tool.junesstory.com/en/balance-transfer-calculator/" target="_self" class="cta-btn">
+            Check 0% APR Balance Transfer Break-Even →
+          </a>
+          <a href="https://tool.junesstory.com/en/credit-card-payoff/" target="_self" class="cta-btn-sub">
+            Simulate Minimum Payment Interest Trap →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Credit Utilization Tiers &amp; Score Impact Guide</h2>
+      <p>Credit utilization—the percentage of your available revolving credit you are currently using—is one of the fastest-moving factors in major credit scoring models because balances refresh every billing cycle.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Utilization Tier</th>
+            <th>Typical Credit Impact</th>
+            <th>Recommended Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1% – 9%</strong></td>
+            <td>Optimal range for top credit scores</td>
+            <td>Maintain current balance before statement closing date</td>
+          </tr>
+          <tr>
+            <td><strong>10% – 29%</strong></td>
+            <td>Good standing; minor drag above 10%</td>
+            <td>Pay down below 10% before applying for a mortgage or auto loan</td>
+          </tr>
+          <tr>
+            <td><strong>30% – 49%</strong></td>
+            <td>Noticeable score drag begins</td>
+            <td>Prioritize paying down any individual card above 30% first</td>
+          </tr>
+          <tr>
+            <td><strong>50% – 100%</strong></td>
+            <td>High-risk signal; steep score drop</td>
+            <td>Reduce balances immediately or evaluate a 0% APR balance transfer</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q">1. Should I pay down my balance before the due date or the statement closing date?</div>
+        <p class="faq-a">Most card issuers report your balance to the credit bureaus on your <strong>statement closing date</strong>—not your payment due date. Making an early payment 2 to 3 days before the closing date ensures the lower balance is the one reported.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">2. Why does individual card utilization matter if my overall ratio is under 30%?</div>
+        <p class="faq-a">Major scoring models evaluate both your aggregate utilization across all cards and the utilization on each individual card. One maxed-out card (e.g., 85% used) can still weigh down your score even if your overall ratio is 20%.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">3. Is 0% utilization better than 1% utilization?</div>
+        <p class="faq-a">Reporting 0% across every single card can sometimes produce a slightly lower score than reporting a tiny 1%–3% balance on one card (often called the "All Zero Except One" or AZEO approach), while still paying the statement balance in full to avoid interest.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">4. Can a credit limit increase lower my utilization without paying down debt?</div>
+        <p class="faq-a">Mathematically yes—raising your total credit limit increases the denominator and lowers your ratio immediately. However, only request an increase if you will not add new spending, and check whether your issuer uses a soft or hard credit pull.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer"><strong>Disclaimer:</strong> This calculator is provided for informational and educational simulation purposes only and does not constitute financial, credit, or legal advice. Credit scoring formulas are proprietary and vary by bureau and lender. Always verify your exact statement closing date and terms with your card issuer.</p>
+    <p>&copy; 2027 JunesStory Tool Studio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function() {
+      var container = document.getElementById('cardsContainer');
+      var addBtn = document.getElementById('addCardBtn');
+      var calcBtn = document.getElementById('calcBtn');
+      var MAX_CARDS = 8;
+
+      var defaultCards = [
+        { name: 'Card 1 (Everyday)', bal: 2400, lim: 5000 },
+        { name: 'Card 2 (Travel/Store)', bal: 1800, lim: 3000 },
+        { name: 'Card 3 (Backup)', bal: 300, lim: 4000 }
+      ];
+
+      function fmtMoney(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function createRow(name, bal, lim) {
+        var row = document.createElement('div');
+        row.className = 'card-row';
+        row.innerHTML =
+          '<div class="field name-field">' +
+            '<label>Card Label</label>' +
+            '<input type="text" class="inp-name" value="' + name.replace(/"/g, '&quot;') + '" placeholder="e.g. Visa Card" />' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Current Balance ($)</label>' +
+            '<input type="number" class="inp-bal" min="0" step="50" value="' + bal + '" />' +
+          '</div>' +
+          '<div class="field">' +
+            '<label>Credit Limit ($)</label>' +
+            '<input type="number" class="inp-lim" min="0" step="100" value="' + lim + '" />' +
+          '</div>' +
+          '<button type="button" class="remove-btn">Remove</button>';
+
+        row.querySelector('.remove-btn').addEventListener('click', function() {
+          if (container.querySelectorAll('.card-row').length <= 1) {
+            alert('At least one credit card is required.');
+            return;
+          }
+          row.remove();
+        });
+        container.appendChild(row);
+      }
+
+      defaultCards.forEach(function(c) { createRow(c.name, c.bal, c.lim); });
+
+      addBtn.addEventListener('click', function() {
+        var count = container.querySelectorAll('.card-row').length;
+        if (count >= MAX_CARDS) {
+          alert('You can simulate up to ' + MAX_CARDS + ' cards at once.');
+          return;
+        }
+        createRow('Card ' + (count + 1), 0, 2000);
+      });
+
+      function runCalc(isUserClick) {
+        var rows = container.querySelectorAll('.card-row');
+        var cards = [];
+        var totalBal = 0;
+        var totalLim = 0;
+        var highIndividualCount = 0;
+
+        rows.forEach(function(r, idx) {
+          var name = (r.querySelector('.inp-name').value || ('Card ' + (idx + 1))).trim();
+          var bal = Math.max(0, parseFloat(r.querySelector('.inp-bal').value) || 0);
+          var lim = Math.max(0, parseFloat(r.querySelector('.inp-lim').value) || 0);
+          if (lim > 0 || bal > 0) {
+            var ratio = lim > 0 ? (bal / lim) * 100 : 100;
+            var pay30 = lim > 0 ? Math.max(0, Math.ceil(bal - lim * 0.30)) : Math.ceil(bal);
+            if (ratio >= 30) highIndividualCount++;
+            cards.push({ name: name, bal: bal, lim: lim, ratio: ratio, pay30: pay30 });
+            totalBal += bal;
+            totalLim += lim;
+          }
+        });
+
+        if (totalLim <= 0) {
+          alert('Please enter a positive credit limit for at least one card.');
+          return;
+        }
+
+        var overallPct = (totalBal / totalLim) * 100;
+        var payTo30 = Math.max(0, Math.ceil(totalBal - totalLim * 0.30));
+        var payTo10 = Math.max(0, Math.ceil(totalBal - totalLim * 0.10));
+        var limitBoost = Math.max(0, Math.ceil((totalBal / 0.30) - totalLim));
+
+        var pill = document.getElementById('statusPill');
+        var verdict = document.getElementById('verdictText');
+        var bar = document.getElementById('utilBar');
+
+        pill.className = 'status-pill';
+        if (overallPct < 10) {
+          pill.classList.add('pill-great');
+          pill.textContent = 'Excellent · Optimal Utilization Range (<10%)';
+          verdict.textContent = 'Overall Utilization: ' + overallPct.toFixed(1) + '% — Already in the Optimal Zone!';
+          bar.style.background = '#16a34a';
+        } else if (overallPct < 30) {
+          pill.classList.add('pill-good');
+          pill.textContent = 'Good · Under 30% Benchmark';
+          verdict.textContent = 'Overall Utilization: ' + overallPct.toFixed(1) + '% — Pay ' + fmtMoney(payTo10) + ' to Hit 10%';
+          bar.style.background = '#2563eb';
+        } else if (overallPct < 50) {
+          pill.classList.add('pill-warn');
+          pill.textContent = 'Warning · Above 30% Score-Drag Threshold';
+          verdict.textContent = 'Pay ' + fmtMoney(payTo30) + ' Before Closing Date to Drop Under 30%';
+          bar.style.background = '#d97706';
+        } else {
+          pill.classList.add('pill-danger');
+          pill.textContent = 'High Risk · Heavy Utilization (50%+)';
+          verdict.textContent = 'Urgent: Pay ' + fmtMoney(payTo30) + ' to Drop Under 30% (' + fmtMoney(payTo10) + ' for 10%)';
+          bar.style.background = '#dc2626';
+        }
+
+        bar.style.width = Math.min(100, overallPct) + '%';
+        document.getElementById('overallPct').textContent = overallPct.toFixed(1) + '%';
+        document.getElementById('payTo30').textContent = payTo30 > 0 ? fmtMoney(payTo30) : '$0 (Done)';
+        document.getElementById('payTo10').textContent = payTo10 > 0 ? fmtMoney(payTo10) : '$0 (Done)';
+        document.getElementById('limitBoost').textContent = limitBoost > 0 ? '+' + fmtMoney(limitBoost) : '$0 Needed';
+
+        var tbodyHtml = '';
+        cards.forEach(function(c) {
+          var cls = c.ratio >= 30 ? 'tag-high' : 'tag-ok';
+          var safeName = c.name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+          tbodyHtml += '<tr>' +
+            '<td><strong>' + safeName + '</strong></td>' +
+            '<td>' + fmtMoney(c.bal) + ' / ' + fmtMoney(c.lim) + '</td>' +
+            '<td class="' + cls + '">' + c.ratio.toFixed(1) + '%</td>' +
+            '<td>' + (c.pay30 > 0 ? fmtMoney(c.pay30) : 'Under 30%') + '</td>' +
+          '</tr>';
+        });
+        document.getElementById('cardBreakdown').innerHTML = tbodyHtml;
+
+        var tipEl = document.getElementById('tipBox');
+        if (highIndividualCount > 0) {
+          tipEl.innerHTML = '<strong>Per-Card Alert:</strong> <strong>' + highIndividualCount + '</strong> of your cards is currently at or above 30% individual utilization. Target those specific cards first—2 to 3 days before each card\'s <strong>statement closing date</strong>—for the fastest score lift.';
+        } else {
+          tipEl.innerHTML = '<strong>Clean Profile:</strong> Every individual card is under 30%. To squeeze out extra points before a major loan application, pay down <strong>' + fmtMoney(payTo10) + '</strong> across your balances to reach under 10% total utilization.';
+        }
+
+        document.getElementById('resultBox').style.display = 'block';
+
+        if (isUserClick && typeof gtag === 'function') {
+          gtag('event', 'en_utilization_calculate', {
+            card_count: cards.length,
+            overall_pct: Math.round(overallPct),
+            total_balance: Math.round(totalBal)
+          });
+        }
+      }
+
+      calcBtn.addEventListener('click', function() { runCalc(true); });
+    })();
+  </script>
+</body>
+</html>
