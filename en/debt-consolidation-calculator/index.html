@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Debt Consolidation Loan Calculator (With Origination Fee &amp; True APR) | JunesStory Tools</title>
+  <meta name="description" content="Compare a debt consolidation loan against keeping your credit cards. Factor in 1%–8% origination fees, see your true effective APR, and avoid the longer-term interest trap." />
+  <link rel="canonical" href="https://tool.junesstory.com/en/debt-consolidation-calculator/" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8223602993493521" crossorigin="anonymous"></script>
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S46P2MPZXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S46P2MPZXX');
+  </script>
+
+  <!-- Microsoft Clarity -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zkjbrl36s6");
+  </script>
+
+  <!-- ad_guard: Invalid Click Protection -->
+  <script>
+    (function() {
+      var MAX_CLICKS = 3;
+      var TIME_WINDOW = 60000;
+      var clickData = JSON.parse(sessionStorage.getItem('ad_guard') || '{"count":0,"start":0}');
+      window.addEventListener('blur', function() {
+        if (document.activeElement && document.activeElement.tagName === 'IFRAME') {
+          var now = Date.now();
+          if (now - clickData.start > TIME_WINDOW) {
+            clickData = { count: 1, start: now };
+          } else {
+            clickData.count += 1;
+          }
+          sessionStorage.setItem('ad_guard', JSON.stringify(clickData));
+          if (clickData.count >= MAX_CLICKS) {
+            alert('Unusual repeated clicks detected. Redirecting to the main studio page.');
+            window.location.href = 'https://tool.junesstory.com/';
+          }
+        }
+      });
+    })();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .top-nav {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .top-nav a:hover { color: #ffffff; }
+    .container {
+      max-width: 840px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+    .hero {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      background: #f0fdf4;
+      color: #15803d;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 15px;
+      color: #475569;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      font-size: 19px;
+      color: #0f172a;
+      margin: 0 0 14px;
+    }
+    .sub-head {
+      font-size: 14px;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 18px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sub-head:first-of-type { margin-top: 4px; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 5px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      color: #0f172a;
+      background: #ffffff;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: #1e3a8a;
+    }
+    .hint {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .calc-btn-wrap {
+      margin: 26px 0 4px;
+    }
+    .calc-btn {
+      width: 100%;
+      padding: 15px 20px;
+      background: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .calc-btn:hover { background: #0f172a; }
+
+    /* Result Box */
+    .result-box {
+      display: none;
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 12px;
+      border: 2px solid #1e3a8a;
+      background: #f8fafc;
+    }
+    .verdict-banner {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+    .verdict-good { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .verdict-trap { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .verdict-bad { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .verdict-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .verdict-big {
+      font-size: 22px;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+    .verdict-sub {
+      font-size: 13.5px;
+      margin: 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: #64748b;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .kpi-val {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .kpi-val.green { color: #15803d; }
+    .kpi-val.red { color: #b91c1c; }
+    .kpi-val.blue { color: #1d4ed8; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 600px) { .compare-grid { grid-template-columns: 1fr; } }
+    .plan-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 16px;
+      border: 1.5px solid #cbd5e1;
+    }
+    .plan-card.cards { border-color: #fecaca; background: #fef2f2; }
+    .plan-card.loan { border-color: #bfdbfe; background: #eff6ff; }
+    .plan-head {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 10px;
+      color: #0f172a;
+    }
+    .plan-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(15, 23, 42, 0.12);
+    }
+    .plan-row:last-child { border-bottom: none; }
+
+    /* Post-Result _self Cross-Navigation CTAs (30px safety margin) */
+    .cta-stack {
+      margin: 30px 0 6px;
+      text-align: center;
+      padding-top: 16px;
+      border-top: 1px solid #cbd5e1;
+    }
+    .cta-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: #475569;
+      margin: 0 0 10px;
+    }
+    .cta-btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .cta-btn:hover { background: #1e3a8a; }
+    .cta-btn-sub {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 10px;
+      background: #ffffff;
+      color: #1e3a8a !important;
+      border: 1.5px solid #1e3a8a;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+    .cta-btn-sub:hover { background: #eff6ff; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th {
+      background: #1e3a8a;
+      color: #ffffff;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 13px 0;
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 5px;
+      font-size: 14.5px;
+    }
+    .faq-a {
+      margin: 0;
+      font-size: 14px;
+      color: #475569;
+    }
+    footer {
+      max-width: 840px;
+      margin: 0 auto 48px;
+      padding: 20px 16px 0;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .disclaimer {
+      max-width: 740px;
+      margin: 0 auto 10px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="https://tool.junesstory.com/" target="_self">← JunesStory Tool Studio</a>
+    <a href="https://tool.junesstory.com/en/debt-snowball-vs-avalanche/" target="_self">Snowball vs. Avalanche Tool →</a>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Personal Loan &amp; Debt Tool · True APR Simulator</span>
+      <h1>Debt Consolidation Loan vs. Credit Cards Calculator</h1>
+      <p class="subtitle">Check whether a debt consolidation loan truly saves you money after upfront origination fees (1%–8%)—and spot the longer-term interest trap before you sign.</p>
+    </section>
+
+    <section class="card">
+      <h2>Enter Your Current Cards &amp; Loan Offer</h2>
+
+      <div class="sub-head">1. Current Credit Card Debt</div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="balance">Total Card Balance ($)</label>
+          <input type="number" id="balance" value="15000" min="500" step="500" />
+          <div class="hint">Combined balances you plan to consolidate</div>
+        </div>
+        <div class="field">
+          <label for="ccApr">Weighted Avg. Card APR (%)</label>
+          <input type="number" id="ccApr" value="24.5" min="0" max="50" step="0.1" />
+          <div class="hint">Average interest rate across your cards</div>
+        </div>
+        <div class="field">
+          <label for="ccPay">Current Monthly Payment ($)</label>
+          <input type="number" id="ccPay" value="550" min="25" step="25" />
+          <div class="hint">Total amount you pay each month today</div>
+        </div>
+      </div>
+
+      <div class="sub-head">2. Consolidation Loan Offer</div>
+      <div class="grid-3">
+        <div class="field">
+          <label for="loanApr">Loan Stated Rate (%)</label>
+          <input type="number" id="loanApr" value="12.5" min="0" max="40" step="0.1" />
+          <div class="hint">Advertised interest rate before fee</div>
+        </div>
+        <div class="field">
+          <label for="loanTerm">Loan Term (Months)</label>
+          <select id="loanTerm">
+            <option value="24">24 Months (2 Years)</option>
+            <option value="36" selected>36 Months (3 Years)</option>
+            <option value="48">48 Months (4 Years)</option>
+            <option value="60">60 Months (5 Years)</option>
+            <option value="72">72 Months (6 Years)</option>
+          </select>
+          <div class="hint">Longer terms cut monthly bills but add interest</div>
+        </div>
+        <div class="field">
+          <label for="origFee">Origination Fee (%)</label>
+          <input type="number" id="origFee" value="4.0" min="0" max="12" step="0.5" />
+          <div class="hint">Commonly 0%–8% (rolled into loan amount)</div>
+        </div>
+      </div>
+
+      <div class="calc-btn-wrap">
+        <button type="button" class="calc-btn" id="calcBtn">Compare Loan vs. Credit Cards</button>
+      </div>
+
+      <div class="result-box" id="resultBox" aria-live="polite">
+        <div class="verdict-banner" id="verdictBanner">
+          <div class="verdict-kicker" id="verdictKicker">Comparison Result</div>
+          <div class="verdict-big" id="verdictBig">-</div>
+          <p class="verdict-sub" id="verdictSub"></p>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">Net Total Savings (After Fee)</div>
+            <div class="kpi-val" id="kpiNet">-</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Monthly Cash-Flow Change</div>
+            <div class="kpi-val" id="kpiMonthly">-</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">True Effective Loan APR</div>
+            <div class="kpi-val blue" id="kpiTrueApr">-</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">Upfront Origination Fee</div>
+            <div class="kpi-val" id="kpiFee">-</div>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="plan-card cards">
+            <h3 class="plan-head">Keep Current Credit Cards</h3>
+            <div class="plan-row"><span>Monthly Payment</span><strong id="ccOutPay">-</strong></div>
+            <div class="plan-row"><span>Payoff Timeline</span><strong id="ccOutTime">-</strong></div>
+            <div class="plan-row"><span>Total Interest Paid</span><strong id="ccOutInt">-</strong></div>
+            <div class="plan-row"><span>Total Cost</span><strong id="ccOutTotal">-</strong></div>
+          </div>
+
+          <div class="plan-card loan">
+            <h3 class="plan-head">Debt Consolidation Loan</h3>
+            <div class="plan-row"><span>Fixed Monthly Payment</span><strong id="lnOutPay">-</strong></div>
+            <div class="plan-row"><span>Payoff Timeline</span><strong id="lnOutTime">-</strong></div>
+            <div class="plan-row"><span>Fee + Loan Interest</span><strong id="lnOutCost">-</strong></div>
+            <div class="plan-row"><span>Total Cost</span><strong id="lnOutTotal">-</strong></div>
+          </div>
+        </div>
+
+        <!-- Immediate Post-Result _self Cross-Navigation CTAs -->
+        <div class="cta-stack">
+          <p class="cta-caption">Before locking into a loan, check if a 0% card or payoff strategy beats it:</p>
+          <a href="https://tool.junesstory.com/en/balance-transfer-calculator/" target="_self" class="cta-btn">
+            Compare With 0% APR Balance Transfer Calculator →
+          </a>
+          <a href="https://tool.junesstory.com/en/debt-snowball-vs-avalanche/" target="_self" class="cta-btn-sub">
+            Test Debt Snowball vs. Avalanche (No New Loan) →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How Origination Fees Inflate Your True APR ($15,000 / 36-Month Example)</h2>
+      <p>Many online personal lenders advertise an attractive interest rate while charging an upfront origination fee of 3% to 8%. Because you pay interest over the full term on a higher financed amount (or receive less cash upfront), your <strong>true effective APR</strong> jumps higher than the headline rate.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Stated Loan Rate</th>
+            <th>Origination Fee</th>
+            <th>Upfront Fee ($15,000)</th>
+            <th>Approx. True Effective APR (36 Mo)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>12.5%</td>
+            <td>0% (No Fee)</td>
+            <td>$0</td>
+            <td><strong>12.50%</strong></td>
+          </tr>
+          <tr>
+            <td>12.5%</td>
+            <td>3% Fee</td>
+            <td>$450</td>
+            <td><strong>14.60%</strong></td>
+          </tr>
+          <tr>
+            <td>12.5%</td>
+            <td>5% Fee</td>
+            <td>$750</td>
+            <td><strong>15.98%</strong></td>
+          </tr>
+          <tr>
+            <td>12.5%</td>
+            <td>8% Fee</td>
+            <td>$1,200</td>
+            <td><strong>18.02%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item">
+        <div class="faq-q">1. Why can a lower-APR consolidation loan still cost MORE overall?</div>
+        <p class="faq-a">Stretching a balance you could pay off in 30 months out to a 60-month loan lowers your monthly payment, but gives interest twice as many years to compound—especially when paired with a 5%–8% origination fee. Always compare total cost, not just monthly relief.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">2. How does a consolidation loan affect my credit score?</div>
+        <p class="faq-a">Paying off revolving credit cards with an installment loan can drop your credit card utilization near 0%, which often lifts scores quickly after an initial minor dip from the hard inquiry—provided you do not run the paid-off cards back up.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">3. Consolidation loan vs. 0% APR balance transfer: which is better?</div>
+        <p class="faq-a">If you have strong credit and can realistically clear the debt within 12–21 months, a 0% balance transfer (usually a 3%–5% fee) often beats a personal loan. If you need 3–5 years of predictable fixed payments, a low-fee consolidation loan is generally safer than risking high post-promo card APRs.</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">4. Can I pay off a debt consolidation loan early to save interest?</div>
+        <p class="faq-a">Most major U.S. personal loan lenders do not charge prepayment penalties, though your upfront origination fee is typically non-refundable. Check your Truth in Lending disclosure before signing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer"><strong>Disclaimer:</strong> This calculator is provided for informational and educational simulation purposes only and does not constitute financial, lending, or credit advice. Actual loan rates, origination fees, and eligibility depend on creditworthiness and lender disclosures. Always review official Truth in Lending (TILA) terms before borrowing.</p>
+    <p>&copy; 2027 JunesStory Tool Studio. All rights reserved.</p>
+  </footer>
+
+  <script>
+    (function() {
+      function fmtMoney(n) {
+        return '$' + Math.round(n).toLocaleString('en-US');
+      }
+
+      function fmtMonths(m) {
+        if (m <= 0) return '0 mo';
+        var yrs = Math.floor(m / 12);
+        var rem = m % 12;
+        if (yrs === 0) return rem + ' mo';
+        if (rem === 0) return yrs + (yrs === 1 ? ' yr' : ' yrs');
+        return yrs + (yrs === 1 ? ' yr ' : ' yrs ') + rem + ' mo';
+      }
+
+      function solveEffectiveApr(netCash, monthlyPay, n) {
+        if (monthlyPay * n <= netCash) return 0;
+        var low = 0.0;
+        var high = 0.5; // up to 600% APR upper bound
+        for (var i = 0; i < 48; i++) {
+          var mid = (low + high) / 2;
+          var pv = (mid === 0) ? (monthlyPay * n) : (monthlyPay * (1 - Math.pow(1 + mid, -n)) / mid);
+          if (pv > netCash) {
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        return ((low + high) / 2) * 12 * 100;
+      }
+
+      function simulateCards(balance, apr, pay) {
+        var r = (apr / 100) / 12;
+        if (r > 0 && pay <= balance * r + 0.01) {
+          return { never: true, firstInt: balance * r };
+        }
+        var bal = balance;
+        var months = 0;
+        var totalInt = 0;
+        while (bal > 0.01 && months < 600) {
+          var interest = bal * r;
+          var actual = Math.min(bal + interest, pay);
+          bal = bal + interest - actual;
+          totalInt += interest;
+          months++;
+        }
+        if (bal > 0.01) return { never: true, firstInt: balance * r };
+        return { never: false, months: months, totalInt: totalInt, totalCost: balance + totalInt };
+      }
+
+      document.getElementById('calcBtn').addEventListener('click', function() {
+        var balance = Math.max(0, parseFloat(document.getElementById('balance').value) || 0);
+        var ccApr = Math.max(0, parseFloat(document.getElementById('ccApr').value) || 0);
+        var ccPay = Math.max(0, parseFloat(document.getElementById('ccPay').value) || 0);
+        var loanApr = Math.max(0, parseFloat(document.getElementById('loanApr').value) || 0);
+        var loanTerm = parseInt(document.getElementById('loanTerm').value, 10) || 36;
+        var origFeePct = Math.max(0, parseFloat(document.getElementById('origFee').value) || 0);
+
+        if (balance <= 0 || ccPay <= 0) {
+          alert('Please enter valid positive numbers for balance and monthly payment.');
+          return;
+        }
+
+        var cc = simulateCards(balance, ccApr, ccPay);
+
+        // Consolidation Loan (origination fee rolled into financed principal so full balance pays off cards)
+        var fee = balance * (origFeePct / 100);
+        var loanPrincipal = balance + fee;
+        var rLoan = (loanApr / 100) / 12;
+        var loanMonthly = (rLoan === 0)
+          ? (loanPrincipal / loanTerm)
+          : (loanPrincipal * (rLoan * Math.pow(1 + rLoan, loanTerm)) / (Math.pow(1 + rLoan, loanTerm) - 1));
+        var loanTotalPaid = loanMonthly * loanTerm;
+        var loanTotalExtra = loanTotalPaid - balance; // origination fee + interest
+        var trueApr = solveEffectiveApr(balance, loanMonthly, loanTerm);
+
+        var monthlyRelief = ccPay - loanMonthly;
+
+        var banner = document.getElementById('verdictBanner');
+        var vKicker = document.getElementById('verdictKicker');
+        var vBig = document.getElementById('verdictBig');
+        var vSub = document.getElementById('verdictSub');
+
+        var kpiNet = document.getElementById('kpiNet');
+        var kpiMonthly = document.getElementById('kpiMonthly');
+
+        document.getElementById('kpiTrueApr').textContent = trueApr.toFixed(2) + '%';
+        document.getElementById('kpiFee').textContent = fmtMoney(fee);
+
+        document.getElementById('lnOutPay').textContent = fmtMoney(loanMonthly) + '/mo';
+        document.getElementById('lnOutTime').textContent = fmtMonths(loanTerm);
+        document.getElementById('lnOutCost').textContent = fmtMoney(loanTotalExtra);
+        document.getElementById('lnOutTotal').textContent = fmtMoney(loanTotalPaid);
+
+        document.getElementById('ccOutPay').textContent = fmtMoney(ccPay) + '/mo';
+
+        if (monthlyRelief >= 0) {
+          kpiMonthly.className = 'kpi-val green';
+          kpiMonthly.textContent = '-' + fmtMoney(monthlyRelief) + '/mo';
+        } else {
+          kpiMonthly.className = 'kpi-val red';
+          kpiMonthly.textContent = '+' + fmtMoney(Math.abs(monthlyRelief)) + '/mo';
+        }
+
+        if (cc.never) {
+          banner.className = 'verdict-banner verdict-good';
+          vKicker.textContent = 'Urgent Fix · Escape Revolving Trap';
+          vBig.textContent = 'Your Current Card Payment Never Clears the Debt';
+          vSub.textContent = 'Your cards accrue ' + fmtMoney(cc.firstInt) + '/mo in interest alone. This loan locks in a clear ' + fmtMonths(loanTerm) + ' payoff at ' + fmtMoney(loanMonthly) + '/mo (True APR ' + trueApr.toFixed(2) + '%).';
+
+          kpiNet.className = 'kpi-val green';
+          kpiNet.textContent = 'Major Savings';
+
+          document.getElementById('ccOutTime').textContent = 'Never (50+ yrs)';
+          document.getElementById('ccOutInt').textContent = 'Grows indefinitely';
+          document.getElementById('ccOutTotal').textContent = 'Never paid off';
+        } else {
+          var netSavings = cc.totalInt - loanTotalExtra;
+
+          document.getElementById('ccOutTime').textContent = fmtMonths(cc.months);
+          document.getElementById('ccOutInt').textContent = fmtMoney(cc.totalInt);
+          document.getElementById('ccOutTotal').textContent = fmtMoney(cc.totalCost);
+
+          if (netSavings > 0) {
+            banner.className = 'verdict-banner verdict-good';
+            vKicker.textContent = 'Worth Considering · Net Savings Confirmed';
+            vBig.textContent = 'Consolidating Saves ' + fmtMoney(netSavings) + ' Overall';
+            vSub.textContent = 'Even after the ' + fmtMoney(fee) + ' origination fee (True APR ' + trueApr.toFixed(2) + '%), the loan beats keeping your current cards by ' + fmtMoney(netSavings) + '.';
+            kpiNet.className = 'kpi-val green';
+            kpiNet.textContent = '+' + fmtMoney(netSavings);
+          } else if (monthlyRelief > 0) {
+            banner.className = 'verdict-banner verdict-trap';
+            vKicker.textContent = 'Watch the Term Trap · Lower Bill, Higher Total Cost';
+            vBig.textContent = 'This Loan Costs ' + fmtMoney(Math.abs(netSavings)) + ' MORE Overall';
+            vSub.textContent = 'It lowers your monthly bill by ' + fmtMoney(monthlyRelief) + '/mo, but the longer term and ' + fmtMoney(fee) + ' fee erase the lower rate. Try a shorter loan term (24–36 mo) or lower fee.';
+            kpiNet.className = 'kpi-val red';
+            kpiNet.textContent = '-' + fmtMoney(Math.abs(netSavings));
+          } else {
+            banner.className = 'verdict-banner verdict-bad';
+            vKicker.textContent = 'Skip This Offer';
+            vBig.textContent = 'Keeping Your Cards Is ' + fmtMoney(Math.abs(netSavings)) + ' Cheaper';
+            vSub.textContent = 'This loan increases both your monthly payment and your total cost (True APR ' + trueApr.toFixed(2) + '%). Look for a lower rate or no-origination-fee offer.';
+            kpiNet.className = 'kpi-val red';
+            kpiNet.textContent = '-' + fmtMoney(Math.abs(netSavings));
+          }
+        }
+
+        var box = document.getElementById('resultBox');
+        box.style.display = 'block';
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        if (typeof gtag === 'function') {
+          gtag('event', 'en_consolidation_calculate', {
+            balance: Math.round(balance),
+            loan_term: loanTerm,
+            orig_fee: origFeePct
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
