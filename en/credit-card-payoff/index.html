@@ -62,6 +62,7 @@
     .top-bar {
       background: #0f172a; color: #ffffff; padding: 12px 16px;
       display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+      gap: 10px; flex-wrap: wrap;
     }
     .top-bar a { color: #cbd5e1; text-decoration: none; font-weight: 600; }
     .top-bar a:hover { color: #ffffff; }
@@ -137,6 +138,49 @@
     }
     .boost-btn:hover { background: #1e3a8a; color: #ffffff; }
 
+    /* Post-Result _self Cross-Navigation CTAs (30px safety margin) */
+    .cta-stack {
+      margin: 30px 0 4px;
+      text-align: center;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .cta-caption {
+      font-size: 13px;
+      color: #475569;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+    }
+    .cta-btn-main {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .cta-btn-main:hover { background: #1e3a8a; }
+    .cta-btn-sub {
+      display: inline-block;
+      width: 100%;
+      max-width: 480px;
+      margin-top: 10px;
+      background: #eff6ff;
+      color: #1e3a8a !important;
+      border: 1.5px solid #1e3a8a;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+    }
+    .cta-btn-sub:hover { background: #dbeafe; }
+
     /* Info & FAQ */
     table.info-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 14px; }
     table.info-table th, table.info-table td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
@@ -155,7 +199,7 @@
 <body>
   <div class="top-bar">
     <a href="https://tool.junesstory.com/" target="_self">← JunesStory Tool Studio</a>
-    <span>Financial Payoff Tools</span>
+    <a href="https://tool.junesstory.com/en/balance-transfer-calculator/" target="_self">0% APR Balance Transfer Tool →</a>
   </div>
 
   <header class="hero">
@@ -237,6 +281,17 @@
           <button type="button" class="boost-btn" data-add="200">+$200 / mo</button>
         </div>
       </div>
+
+      <!-- Post-Result _self Cross-Navigation CTAs -->
+      <div class="cta-stack">
+        <p class="cta-caption">Want to slash your APR or boost your credit score faster?</p>
+        <a href="https://tool.junesstory.com/en/balance-transfer-calculator/" target="_self" class="cta-btn-main">
+          Check 0% APR Balance Transfer Break-Even →
+        </a>
+        <a href="https://tool.junesstory.com/en/credit-utilization-calculator/" target="_self" class="cta-btn-sub">
+          Calculate 30% / 10% Credit Utilization Paydown →
+        </a>
+      </div>
     </section>
 
     <section class="card">
@@ -290,7 +345,7 @@
 
   <footer>
     <p class="disclaimer">Disclaimer: This calculator is provided for educational and informational estimation purposes only and does not constitute financial, credit, or legal advice. Actual payoff periods and interest charges depend on your card issuer's specific minimum payment formula, daily periodic rate, fees, and payment timing.</p>
-    &copy; 2026 JunesStory Tool Studio. All rights reserved.
+    &copy; 2027 JunesStory Tool Studio. All rights reserved.
   </footer>
 
   <script>
